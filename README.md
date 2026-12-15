@@ -1,14 +1,27 @@
-# Coding theory, formal verification & exact computation
+# Computational mathematics & machine-checked proofs
 
-How can you check a mathematical claim when it covers billions of cases? The eight projects here explore three ways to do it.
+A single pair of corrupted messages can fool a mathematical error check in **more than four quintillion ways**. Even at a billion checks per second, testing that many combinations one by one would take **over 127 years**. The first project uses algebra to count them in groups and a computer to verify the proof. The count is **14.58 times** the conjectured limit.
 
-- **Test every input.** The [floating-point checker](binary32/check.py) runs two implementations of three functions on all 4,294,967,296 possible 32-bit inputs. Even a rounding error that occurs on just one input can change the result of the check.
-- **Check a winning strategy.** To settle 25 million starting positions in a [two-player game](collatz-game/READ-ME.txt), the solver assigns each position a rank. A separate program checks that the winning player can force the rank to decrease on every move, regardless of the opponent’s reply.
-- **Prove how many cases exist.** The [coding theory results](#reed-solomon-codes) use algebra to count more than four quintillion ways a test can give a misleading answer. Lean, a proof assistant, checks the mathematical steps that establish the count.
+Across eight projects in mathematics and computer science, the challenge is the same. **How do you know the answer holds even in the worst case?** For a game, that means beating every possible reply. For a math function, it means getting the rounding right on the rarest input. Each project includes evidence you can inspect, from formal proofs checked by Lean to programs that independently verify a proposed solution.
 
-[Reed–Solomon codes](#reed-solomon-codes) · [Numerical kernels](#numerical-kernels) · [Discrete mathematics](#discrete-mathematics) · [Reproduction](#reproduction)
+## Eight projects at a glance
+
+| Project | What the work establishes |
+|:--|:--|
+| [1. Error correction](#1-when-errors-cancel) | Three counterexamples to conjectured limits on Reed–Solomon codes. |
+| [2. Decoding thresholds](#2-when-one-more-error-changes-the-answer) | The exact point where one extra error breaks a guarantee for a specific family of inputs. |
+| [3. Floating-point arithmetic](#3-every-possible-32-bit-input) | **25.77 billion outputs** checked across every possible 32-bit input, with all reference digests matching. |
+| [4. GPU computing](#4-exact-arithmetic-on-a-laptop-gpu) | **8,388,608 exact matches** against a CPU reference for polynomial products with 1,747-bit coefficients. |
+| [5. Game theory](#5-solving-25-million-game-positions) | A certified winner for **25,000,001 starting positions**, even against perfect opposition. |
+| [6. Foundations of computation](#6-computation-with-a-single-rewrite-rule) | A model of computation using one rewrite rule and an external reader, with selected properties proved in Lean. |
+| [7. Infinite sequences](#7-finding-patterns-in-an-infinite-sequence) | Two algorithms checked **98,343 windows** of a sequence to test how long its digits stay predictable. |
+| [8. Geometric optimization](#8-fitting-245440-squares) | **456 verified layouts** and a tighter fit in 381 cases compared with the first search. |
+
+[Run the checks](#reproduction) · [Read the verification record](checks/README.md)
 
 ## Reed-Solomon codes
+
+### 1. When errors cancel
 
 Reed–Solomon codes protect a message by turning it into a polynomial and recording its values at many points. Those extra values let a decoder recover the message even if some entries are corrupted.
 
@@ -24,9 +37,9 @@ Extend each line from its first two points. At position 2, the first word is one
 
 Now multiply the second word by a weight before adding it to the first. **How many different weights can make the combination pass when the original pair fails on those same positions?**
 
-Each such weight is called a *bad slope*. In the full problem, the weights come from a finite field, and a polynomial only needs to fit enough positions to meet a specified threshold. A conjecture put a ceiling on the number of bad slopes. The first proof below shows how a single pair of words can exceed that ceiling by a factor of **14.58**.
+Each such weight is called a *bad slope*. In the full problem, the weights come from a finite field, and a polynomial only needs to fit enough positions to meet a specified threshold. The first two projects ask how many bad slopes are possible and exactly when their number crosses a proposed limit.
 
-### Three counterexamples at block length 2²¹
+#### Three counterexamples at block length 2²¹
 
 At dimension $k=2^{20}$ and length $n=2^{21}$, three of the four inequalities in the [November 2026 formulation of Conjecture 5.1](coding-theory/counterexamples/README.md) fail. The largest gap occurs over the sextic extension of KoalaBear. The construction yields at least **4,009,245,024,241,067,461 distinct bad slopes** even when the decoder demands agreement on 2,159 additional positions.
 
@@ -38,17 +51,15 @@ At dimension $k=2^{20}$ and length $n=2^{21}$, three of the four inequalities in
 
 For received words $f,g$ on an evaluation domain $D$, a slope $z$ is [bad](coding-theory/counterexamples/ReedSolomonMCA.lean#L37) if $f+zg$ agrees with a polynomial of degree below $k$ on a set $S\subseteq D$ of at least the required size, while $f$ and $g$ cannot both be fit by such polynomials on **that same set**. The requirement that one pair work for every certified slope is central to mutual correlated agreement.
 
-#### KoalaBear · counting four quintillion slopes
+<details>
+<summary><strong>Proof construction · How to count four quintillion slopes over KoalaBear</strong></summary>
 
 Set $p=2^{31}-2^{24}+1$ and work over $\mathbb{F}_{p^6}$. The [construction](coding-theory/counterexamples/Counterexamples-review.pdf) specializes the previously published quotient-pencil method described in the [prior-work notes](coding-theory/counterexamples/README.md). Its key step turns a count of polynomial root sets into a count of distinct field elements.
 
 1. **Quotient the domain.** On the subgroup of $2^{21}$ roots of unity, $x\mapsto x^{4096}$ gives [512 fibers of size 4,096](coding-theory/counterexamples/FieldFibers.lean).
 2. **Force coefficient agreement.** For each 272-element subset of the 511 nonidentity images, form its monic vanishing polynomial. Group them by the coefficients of degrees 258 through 271 and by the product of their roots. The largest group has size at least
 
-$$
-L=\left\lceil\frac{\binom{511}{272}}{512\cdot p^{14}}\right\rceil
-=4{,}009{,}245{,}024{,}241{,}067{,}461.
-$$
+$L=\left\lceil\frac{\binom{511}{272}}{512\cdot p^{14}}\right\rceil=4{,}009{,}245{,}024{,}241{,}067{,}461.$
 
 3. **Separate the slopes.** Fix one polynomial $C$ in the group. For every member $V$, form $P(Y)=(C(Y)-V(Y))/Y$. The common root product makes this division exact. The resulting polynomials have degree at most 256. Since $512+256L^2 \lt p^6$, [one evaluation point](coding-theory/counterexamples/OrbitSep.lean) outside the collision sets separates all $L$ polynomials.
 4. **Lift the witnesses.** Each witness uses 272 full fibers and 4,095 common points from the remaining distinguished fiber. The [lift](coding-theory/counterexamples/FixedCore.lean) gives $273\cdot4096-1=1{,}118{,}207$ agreements while preserving the degree bound.
@@ -89,17 +100,26 @@ print(f"{lower:,} / {budget:,} = {lower / budget:.2f}×")
 
 </details>
 
-#### Mersenne–31 · two contradictions from one list
+</details>
+
+<details>
+<summary><strong>Proof construction · Two Mersenne–31 counterexamples from one list</strong></summary>
 
 Over the quartic extension of $`\mathbb{F}_{2^{31}-1}`$, take a coset of the subgroup of order $2^{21}$ inside the norm-one group. Project it by $\chi(v)=(v+v^{-1})/2$. The [Chebyshev identity](coding-theory/counterexamples/FoldGeometry.lean) $`T_{2048}(\chi(v))=\chi(v^{2048})`$ partitions this domain into 1,024 fibers of size 2,048.
 
 Quadratic-character restrictions at $+1$ and $-1$ sharpen the [count of polynomials in one list](coding-theory/counterexamples/FoldCount.lean). A single list in dimension $k+1$ then yields [two lower bounds](coding-theory/counterexamples/FoldConvert.lean). Evaluation outside the domain separates 51,079,032 slopes. Shortening at a frequently matched coordinate leaves at least 27,185,618 messages at every positive interleaving depth.
 
-These two results concern a projected domain and a $2^{-100}$ target. The KoalaBear list-size inequality and the exact thresholds for the three counterexamples remain open in this work.
+These two results concern a projected domain and a $2^{-100}$ target.
 
-### A one-error transition at rate 1/16
+</details>
 
-For $n=32768$, $k=2048$ and $q=65537^9$, the 128-bit budget is **65,545 bad slopes**. For the triangle class, increasing the error radius from 21,847 to 21,848 takes the maximum from within budget to strictly above it.
+The KoalaBear list-size inequality and the exact thresholds for the three counterexamples remain open in this work.
+
+### 2. When one more error changes the answer
+
+How much damage can a message sustain before too many combinations of corrupted data pass the test? For a particular family of messages with **32,768 positions**, the proof pins down the answer to a single error. The guarantee holds through **21,847 errors**. At **21,848**, a concrete example breaks it.
+
+For $n=32768$, $k=2048$ and $q=65537^9$, the code rate is 1/16. The 128-bit target allows at most **65,545 bad slopes**. The [explicit example](coding-theory/rate-16/proof/Example.py) produces two more than that limit.
 
 | Error radius | Result | Scope |
 |--:|:--|:--|
@@ -111,9 +131,11 @@ The [paper](coding-theory/rate-16/Threshold.pdf) proposes a general upper bound 
 
 ## Numerical kernels
 
-### Integer-only binary32 · exhaustive verification
+### 3. Every possible 32-bit input
 
-Two C implementations evaluate sigmoid, tanh and the exponential directly on IEEE 754 binary32 encodings. The [fast path](binary32/entry.c) approximates the output bit pattern with a cubic polynomial. Inputs near a rounding boundary fall back to a [compact implementation](binary32/compact/entry.c) with **439 dyadic Chebyshev panels** and **589 single-ULP corrections**.
+A million random tests would have less than a 0.024% chance of finding a bug that affects one particular 32-bit input, assuming uniform sampling. Here, the test covers **every possible input** for three functions used in scientific computing and machine learning. It does that twice, once for each implementation.
+
+Both C implementations use only integer arithmetic to evaluate sigmoid, tanh and the exponential directly on IEEE 754 binary32 encodings. The [fast path](binary32/entry.c) approximates the output bit pattern with a cubic polynomial. Inputs near a rounding boundary fall back to a [compact implementation](binary32/compact/entry.c) with **439 dyadic Chebyshev panels** and **589 single-ULP corrections**.
 
 In exhaustive mode, the [host checker](binary32/check.py) covers all $2^{32}$ bit patterns, including both signed zeros, subnormals, infinities and NaNs. Each block contains $2^{20}$ consecutive outputs.
 
@@ -123,7 +145,9 @@ In exhaustive mode, the [host checker](binary32/check.py) covers all $2^{32}$ bi
 
 [Generator sources](binary32/generator/) · [Host sanitizer results](binary32/verification/linux-gnu-sanitizers.txt) · [RV32IM and Arm target measurements](binary32/README.txt)
 
-### Exact negacyclic convolution on Apple Silicon
+### 4. Exact arithmetic on a laptop GPU
+
+Each polynomial in the largest test has 65,536 coefficient slots, each wide enough for a number with more than 500 decimal digits. The GPU breaks the multiplication into smaller problems that it can solve in parallel, then reconstructs the exact answer. **Every coefficient matched** the independent CPU calculation.
 
 The [Metal kernels](polynomial-products/rns.metal) multiply polynomials in $(\mathbb{Z}/q\mathbb{Z})[X]/(X^{65536}+1)$ with **1,747-bit coefficients**. A residue number system decomposes each product into 114 prime-field convolutions. The GPU fuses the middle number-theoretic transform stages with pointwise multiplication in threadgroup memory.
 
@@ -133,11 +157,13 @@ The [Apple M1 Pro run](polynomial-products/fused-full.log) matched the [GMP refe
 
 ## Discrete mathematics
 
-### Well-founded strategy certificates for the alternating Collatz game
+### 5. Solving 25 million game positions
+
+Pick any positive odd number up to 50,000,001. In Althöfer’s alternating Collatz game, the solver can tell you which player wins with perfect play. Some branches reach numbers above **one trillion**, yet the winning player can force the game to end in **148 moves or fewer**.
 
 At an odd state $n\gt 1$, a player chooses the odd part of $3n-1$ or $3n+1$. Reaching 1 wins. [Retrograde analysis](collatz-game/retrograde.cpp) resolves a finite graph while leaving exits unknown. A [sparse extension](collatz-game/extend.cpp) then supplies the missing witnesses beyond that graph.
 
-The [independent C++ checker](collatz-game/audit.cpp) recomputes both successors. A winning state needs one lower-ranked losing successor. A nonterminal losing state needs two lower-ranked winning successors. Strict descent certifies termination against every legal reply.
+The [independent C++ checker](collatz-game/audit.cpp) recomputes both successors. From a winning state, one move to a lower-ranked losing state is enough. From a nonterminal losing state, both moves must lead to lower-ranked winning states. Strict descent certifies termination against every legal reply.
 
 | Odd starts covered | Nonterminal witnesses checked | Largest witnessed state | Certified move bound |
 |--:|--:|--:|--:|
@@ -145,25 +171,33 @@ The [independent C++ checker](collatz-game/audit.cpp) recomputes both successors
 
 The [certificate](collatz-game/audit50.json) covers every odd start through 50,000,001. The [all-starts problem](collatz-game/READ-ME.txt) remains open.
 
-### Operational semantics of the pure S combinator
+### 6. Computation with a single rewrite rule
+
+How much of a computer can you build from one rule for rearranging symbols? In the pure S system, the rule copies one part of an expression and feeds it to two others. The hard part is reading a meaningful computation out of the growing expression. The experiment tracks which outputs appear and whether they arrive in the correct order.
 
 The [proposed computation model](pure-s/Pure-S.pdf) uses the single contraction $S\ x\ y\ z \longrightarrow x\ z\ (y\ z)$, an input-independent reduction schedule and an external one-turn stack reader. The [23 Lean modules](pure-s/verification/) cover selected reductions, [chronological ordering](pure-s/verification/Lean/Order.lean#L145) and [path equivalence](pure-s/verification/Lean/Cut.lean#L163). The universality interpretation depends on the reader's permitted operations.
 
 The [literal reduction trace](pure-s/verification/Examples/chronicle.log) reached **6,854,897 symbols** after 9,814 steps. A separate [counter-machine test](pure-s/verification/Examples/tests.log) compared concrete and abstract semantics on 85,073 history–target pairs across 140 cases.
 
-### Hankel determinants over the binary field
+### 7. Finding patterns in an infinite sequence
+
+Start with the digit 1. Replace every 1 with 12, every 2 with 23, every 3 with 14 and every 4 with 32. Repeat forever. The sequence starts **1, 2, 2, 3, 2, 3, 1, 4**.
+
+Write consecutive stretches of the sequence as rows of a square matrix, starting each row one position later than the last. If the determinant is odd, the rows remain independent even after reducing every entry to a single bit. The question is how far you have to look to find such a matrix.
 
 For Shallit’s four-letter fixed point, the [proposed bounds](hankel/proof.txt) place an odd Hankel determinant in every order interval $[N,6N]$ at fixed shift, and in every block of $5n$ shifts at fixed order $n$. The induction uses a local obstruction to linear prediction over $\mathbb{F}_2$.
 
 [Gaussian elimination](hankel/proof_check.py) and an [independent Berlekamp–Massey implementation](hankel/crosscheck.py) checked **98,343 windows** for recurrence widths 1 through 63. The general induction remains a written argument.
 
-### Geometric optimization of 245,440 unit squares
+### 8. Fitting 245,440 squares
+
+Forty unit squares need a box seven units wide if you arrange them in a regular grid. **Rotate the central 16 by 45°** and the whole arrangement fits inside a box just **6.82843 units wide**. The middle panel shows exactly how the corners fit together.
 
 ![Three layouts generated from the checked coordinates. The enclosing side lengths are 3.98917, 6.82843 and 9.77676 for 11, 40 and 84 squares.](square-packing/layouts.svg)
 
-The [C++ search](square-packing/search/) combines tilted strips, mixed orientations and pinwheel constructions. The final [456 layouts](square-packing/submission.csv) improved 381 of the initial configurations. The [independent geometry checker](square-packing/check.py) bins centers into spatial cells, applies the separating-axis theorem to nearby pairs and reconstructs each bounding square to a tolerance of $10^{-10}$.
+The [C++ search](square-packing/search/) combines tilted strips, mixed orientations and pinwheel constructions. Of the [456 final layouts](square-packing/submission.csv), 381 use a smaller enclosing square than the first search found. The [independent geometry checker](square-packing/check.py) bins centers into spatial cells, applies the separating-axis theorem to nearby pairs and reconstructs each bounding square to a tolerance of $10^{-10}$.
 
-For 40 squares, rotating the central 16 by 45° reduces the enclosing side from 7 to **6.82843**. The [scorecard](square-packing/verification.json) includes the public comparison and the 544 default grid layouts.
+The [scorecard](square-packing/verification.json) includes the public comparison and the 544 default grid layouts.
 
 ## Reproduction
 
