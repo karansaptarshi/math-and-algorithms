@@ -1,12 +1,34 @@
 # Coding theory, formal verification & exact computation
 
+How can you check a mathematical claim when it covers billions of cases? The eight projects here explore three ways to do it.
+
+- **Test every input.** The [floating-point checker](binary32/check.py) runs two implementations of three functions on all 4,294,967,296 possible 32-bit inputs. Even a rounding error that occurs on just one input can change the result of the check.
+- **Check a winning strategy.** To settle 25 million starting positions in a [two-player game](collatz-game/READ-ME.txt), the solver assigns each position a rank. A separate program checks that the winning player can force the rank to decrease on every move, regardless of the opponent’s reply.
+- **Prove how many cases exist.** The [coding theory results](#reed-solomon-codes) use algebra to count more than four quintillion ways a test can give a misleading answer. Lean, a proof assistant, checks the mathematical steps that establish the count.
+
 [Reed–Solomon codes](#reed-solomon-codes) · [Numerical kernels](#numerical-kernels) · [Discrete mathematics](#discrete-mathematics) · [Reproduction](#reproduction)
 
 ## Reed-Solomon codes
 
+Reed–Solomon codes protect a message by turning it into a polynomial and recording its values at many points. Those extra values let a decoder recover the message even if some entries are corrupted.
+
+The first question here is **whether combining two damaged messages can hide errors in both**. To see how, imagine a tiny code where the values at positions 0, 1 and 2 must lie on a straight line.
+
+| Values at each position | 0 | 1 | 2 | Fits a line? |
+|:--|--:|--:|--:|:--|
+| First received word | 0 | 0 | 1 | No |
+| Second received word | 0 | 1 | 1 | No |
+| Sum | 0 | 1 | 2 | **Yes** |
+
+Extend each line from its first two points. At position 2, the first word is one too high and the second is one too low. Their errors cancel in the sum.
+
+Now multiply the second word by a weight before adding it to the first. **How many different weights can make the combination pass when the original pair fails on those same positions?**
+
+Each such weight is called a *bad slope*. In the full problem, the weights come from a finite field, and a polynomial only needs to fit enough positions to meet a specified threshold. A conjecture put a ceiling on the number of bad slopes. The first proof below shows how a single pair of words can exceed that ceiling by a factor of **14.58**.
+
 ### Three counterexamples at block length 2²¹
 
-At dimension $k=2^{20}$ and length $n=2^{21}$, three of the four inequalities in the [November 2026 formulation of Conjecture 5.1](coding-theory/counterexamples/README.md) fail. The largest gap occurs over the sextic extension of KoalaBear. A **single pair of received words** admits at least **4,009,245,024,241,067,461 distinct bad slopes**, or **14.58 times** the conjectured limit. It does so even when the decoder demands agreement on 2,159 additional positions.
+At dimension $k=2^{20}$ and length $n=2^{21}$, three of the four inequalities in the [November 2026 formulation of Conjecture 5.1](coding-theory/counterexamples/README.md) fail. The largest gap occurs over the sextic extension of KoalaBear. The construction yields at least **4,009,245,024,241,067,461 distinct bad slopes** even when the decoder demands agreement on 2,159 additional positions.
 
 | Field and quantity | Required agreement | Achieved agreement | Conjectured cap | Certified lower bound | Factor |
 |:--|--:|--:|--:|--:|--:|
