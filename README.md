@@ -35,6 +35,3 @@ python3 -B binary32/check.py
 
 For longer runs, see the [verification record](checks/README.md). It covers the Lean toolchain, simulations, exhaustive binary32 check, C++ certificate audit and Metal test.
 
-## Research status
-
-Karan Saptarshi initiated this work. AI generated mathematical arguments, code and drafts. The manuscripts await independent human review. A successful Lean build checks the stated propositions under their hypotheses. It leaves novelty and correspondence with external problem statements to readers. Project notes and third-party license files retain their original scope and attribution.
