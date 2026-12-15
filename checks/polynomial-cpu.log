@@ -1,0 +1,3 @@
+N=32768 W=868 pairs=1 seed=20261124 delta=11993087
+completed=1 cumulative_product_seconds=0.358372
+PASS full_transform_products=1 checked_direct_coefficients=2 total_output_coefficients=32768

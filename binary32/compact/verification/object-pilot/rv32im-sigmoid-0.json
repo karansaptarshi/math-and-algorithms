@@ -1,0 +1,38 @@
+[
+  {
+    "target": "rv32im",
+    "function": "sigmoid",
+    "block": 0,
+    "input_count": 1048576,
+    "matches": true,
+    "seconds": 0.4086844999983441,
+    "guest_sha256": "4a66bcce1e79e5d25be26e4a3f36562dd12baefc16b2028222296665a643af38"
+  },
+  {
+    "target": "rv32im",
+    "function": "sigmoid",
+    "block": 1000,
+    "input_count": 1048576,
+    "matches": true,
+    "seconds": 1.0515044999992824,
+    "guest_sha256": "4a66bcce1e79e5d25be26e4a3f36562dd12baefc16b2028222296665a643af38"
+  },
+  {
+    "target": "rv32im",
+    "function": "sigmoid",
+    "block": 1018,
+    "input_count": 1048576,
+    "matches": true,
+    "seconds": 1.0578361250009038,
+    "guest_sha256": "4a66bcce1e79e5d25be26e4a3f36562dd12baefc16b2028222296665a643af38"
+  },
+  {
+    "target": "rv32im",
+    "function": "sigmoid",
+    "block": 3096,
+    "input_count": 1048576,
+    "matches": true,
+    "seconds": 1.1054555000009714,
+    "guest_sha256": "4a66bcce1e79e5d25be26e4a3f36562dd12baefc16b2028222296665a643af38"
+  }
+]

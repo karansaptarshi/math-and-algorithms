@@ -1,0 +1,12 @@
+6 dimension surplus coefficient 0 caps [2721, 1182, 437, 7]
+53/10 dimension surplus coefficient 3/10 caps [20455, 10989, 5409, 2508, 1202, 25]
+21/4 dimension surplus coefficient 1/4 caps [32414, 17446, 8573, 3969, 1941, 42]
+subcase 65537 22303807926762253812938859060411589043224577 budget 65545 U,V,E,s,exception cap 47105 216 20873520 15378 15618
+rejected 327679 divisor 11
+rejected 327681 divisor 3
+rejected 393215 divisor 5
+rejected 393217 divisor 11
+rejected 67108863 divisor 3
+rejected 67108865 divisor 5
+rejected 8796093022207 divisor 431
+rejected 8796093022209 divisor 3

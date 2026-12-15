@@ -1,0 +1,6 @@
+cycle n k A 192 12 72 m b 3 3 prior m 2 distinct directions and slopes 363
+cycle n k A 253 12 72 m b 4 4 prior m 3 distinct directions and slopes 728
+cycle n k A 375 12 72 m b 6 6 prior m 5 distinct directions and slopes 1824
+cycle n k A 558 12 72 m b 9 9 prior m 8 distinct directions and slopes 4383
+STS9 n k A 183 9 24 m b 12 9 prior m 11 distinct directions and slopes 1920
+affine4 n k A 99 8 12 m b 25 20 prior m 18 distinct directions and slopes 2200

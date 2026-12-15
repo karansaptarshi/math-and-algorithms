@@ -1,0 +1,13 @@
+{
+  "functions": 15,
+  "bytes": {
+    "rv32im": 37132,
+    "thumbv6m": 35370,
+    "thumbv7em": 35102
+  },
+  "stack_bound": {
+    "rv32im": 256,
+    "thumbv6m": 612,
+    "thumbv7em": 380
+  }
+}

@@ -1,0 +1,9 @@
+n k R S budget Johnson 32768 2048 22016 22022 65545 24576
+r A m stack-count q-sufficient DKT-B,H,floor(E) 20480 12288 2 40962 True (14, 65, 21980314)
+r A m stack-count q-sufficient DKT-B,H,floor(E) 20481 12287 3 61446 True (14, 65, 21982418)
+r A m stack-count q-sufficient DKT-B,H,floor(E) 21845 10923 3 65538 True (14, 65, 25294157)
+r A m stack-count q-sufficient DKT-B,H,floor(E) 21847 10921 3 65544 True (14, 65, 25299760)
+r A m stack-count q-sufficient DKT-B,H,floor(E) 21848 10920 3 65547 True (14, 65, 25302563)
+r A m stack-count q-sufficient DKT-B,H,floor(E) 21852 10916 3 65559 True (14, 65, 25313780)
+r A m stack-count q-sufficient DKT-B,H,floor(E) 22016 10752 3 66051 True (14, 65, 25782550)
+r A m stack-count q-sufficient DKT-B,H,floor(E) 22022 10746 3 66069 True (14, 65, 25800035)

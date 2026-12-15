@@ -1,0 +1,22 @@
+{
+  "entry_sha256": "d2f37477eb8de6017a9f3fe7a7cc96c56149c2f47ddb1890c7e6131ef2fe89c3",
+  "checker": "Apple clang macOS -O3 with undefined sanitizer in fail-fast mode. Each complete block was hashed with CommonCrypto and matched to the verified publisher manifest.",
+  "seconds": 23.247324791998835,
+  "results": {
+    "sigmoid": {
+      "words_checked": 4294967296,
+      "chunks_checked": 4096,
+      "mismatching_chunks": []
+    },
+    "tanh": {
+      "words_checked": 4294967296,
+      "chunks_checked": 4096,
+      "mismatching_chunks": []
+    },
+    "exp": {
+      "words_checked": 4294967296,
+      "chunks_checked": 4096,
+      "mismatching_chunks": []
+    }
+  }
+}

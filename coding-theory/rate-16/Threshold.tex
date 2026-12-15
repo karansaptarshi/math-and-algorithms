@@ -1,0 +1,290 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{143753}
+\definecolor{accent}{HTML}{006D64}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+pdftitle={A sharp interval for mutual correlated agreement at rate one sixteenth},pdfauthor={AI-authored private draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}REED--SOLOMON AGREEMENT\quad /\quad RESEARCH DRAFT}
+\fancyhead[R]{\small\sffamily\color{ink}13 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Private AI-authored draft\quad$\cdot$\quad Mathematical review pending}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\hd}[1]{\section*{\color{ink}#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\der}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\allowdisplaybreaks
+\begin{document}
+\raggedbottom\setlength{\emergencystretch}{2em}
+{\huge\bfseries\color{ink}A sharp interval for mutual\\[3pt]correlated agreement at rate 1/16\par}
+\vspace{5pt}
+{\large\sffamily\color{accent}A first-derivative argument and a finite 128-bit threshold\par}
+\hd{1. Statement}
+Let $k\ge1024$ be divisible by four, $K=k-1$, $n=16k$, and $D$ any $n$ distinct elements of a finite field $F$ of order $q$. We call a polynomial of degree at most $K$ a message. Given two received words $f,g:D\to F$, a slope $z\in F$ is bad at radius $r$ if on some set of $a=n-r$ or more sites the word $f+zg$ agrees with a message, while $f,g$ do not both agree with messages on that same set. Write $M(r)$ for the largest number of distinct bad slopes over all pairs of words.
+
+\lead{Theorem.} Suppose $\mathrm{char}(F)>23k$ and $q\ge4n^2$. Then
+\[
+  M(10k-1)\le 20k+\left\lfloor\frac{10k+2}{3}\right\rfloor,\qquad
+  \boxed{M(r)=3(r+1)\quad(10k\le r\le43k/4).}
+\]
+The lower construction uses only the size condition. The upper bounds use only the characteristic condition. The interval is inside the Johnson radius. The result addresses a family of instances of the \href{https://proximityprize.org/}{Proximity Prize}.
+
+\lead{Consequence.} Write $B=\lfloor q/2^{128}\rfloor$. A uniformly chosen slope has probability at most $2^{-128}$ of being bad for every word pair exactly when $M(r)\le B$. If
+\[
+           20k+\left\lfloor\frac{10k+2}{3}\right\rfloor\le B<3(43k/4+1),
+\]
+the last safe integer radius is $\max(10k-1,\lfloor B/3\rfloor-1)$, by monotonicity. Section 9 checks the field hypotheses across the dyadic range.
+
+\lead{Example.} At $k=2048$ and $q=65537^9$ the proposed last safe radius is $21847$. The budget is $65545$. The counts at the two adjacent radii are $65544$ and $65547$. Section 10 distinguishes the paper proof from the machine-checked parts.
+
+\lead{Review status.} This is an AI-generated mathematical argument awaiting independent human review. The main algebraic steps in Sections 3--7 remain outside the formal verification. The companion Lean files give a separate unconditional lower construction in the example and check the finite implications of two explicit algebraic hypotheses.
+\newpage
+\hd{2. Three full families at the first radius}
+A graph is a pair of messages $(A_i,B_i)$. Its joint sites are those where it equals $(f,g)$. If it has $a-1\ge k$ joint sites, each mismatch at which $g(x)\ne B_i(x)$ gives a bad scalar
+\[
+                     z=-\frac{f(x)-A_i(x)}{g(x)-B_i(x)}.
+\]
+Indeed $A_i+z B_i$ fits there and on the joint set. A separate fit for $g$ on these $a$ sites must equal $B_i$ by interpolation and fails at $x$.
+
+\lead{Three labels.} Fix a core of $k-3$ sites and let $V$ be their monic locator. Fix three more distinct sites $c_0,c_1,c_2$ with independent formal values $t_0,t_1,t_2$. For each $i$ use the other two indices $j,l$, and set
+\[
+ C_i(X)=V(X)\left(
+ \frac{X-c_l}{c_j-c_l}t_j+\frac{X-c_j}{c_l-c_j}t_l
+                 + (X-c_j)(X-c_l)u_i\right)
+\]
+with private independent variables $u_i$. Receive zero on the core and $V(c_i)t_i$ at $c_i$. Thus each graph has $k-1$ shared sites. Assign $a-k$ additional distinct singleton sites to each graph, receiving its value there. This fits because $k+3(a-k)\le16k$. At any remaining site receive an independent variable unique to it.
+
+\lead{Directions.} The $N=3(r+1)$ mismatches of formal linear forms are pairwise nonproportional.
+\begin{itemize}
+\item At a label site $c_i$ there is one mismatch, with just one private coefficient, that of $u_i$.
+\item At a singleton the two nonzero private coefficients identify the unordered pair of graphs. Pick one of the two, say $i$. One of its labels occurs in that graph alone within the pair. If this label is $j$, the ratio of its coefficient to that of $u_i$ is $1/((c_j-c_l)(x-c_j))$. This identifies the site. Each unordered pair contributes at most once at that site.
+\item At a remaining site the new coefficient identifies the site and fixes the scale. The distinct private coefficients distinguish its three mismatches.
+\end{itemize}
+Choose a vector of parameter values for the second coordinate avoiding the $N$ mismatch kernels. Choose a second vector for the first coordinate so that all ratios are distinct. Each ratio equality rules out one proper hyperplane by nonproportionality. Both choices exist since $q>\max(N,\binom N2)$. This proves the lower bound.
+\newpage
+\hd{3. Interpolation and removal of affine factors}
+Fix one word pair, distinct bad slopes and one witnessing message $P_i$ per slope $z_i$, retaining a witnessing set. Extend scalars to an algebraic closure $C$ for the auxiliary calculations. Use the following parameters.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Range & $\alpha$ & $d_0$ & $c_0$\\\midrule
+$r=10k-1$ & $6$ &3&10\\
+$10k\le r\le43k/4,\ a\ge 53k/10$ & $53/10$ &5&30\\
+$10k\le r\le43k/4,\ a<53k/10$ & $21/4$ &5&47\\\bottomrule
+\end{tabular}
+\end{center}
+Set $w=\lceil\alpha k\rceil-1<a$. Use monomials $X^u Z^vY^j$ with $j\le d_0$, $v+j\le c_0$, $u+Kj\le w$. Require vanishing at $X=x,Y=f(x)+Zg(x)$ identically in $Z$ for $x\in D$. The surplus of coefficients over the bound $n(c_0+1)$ on conditions is positive. Indeed
+\[
+ \sum_{j=0}^{d_0}(c_0+1-j)(\alpha-j)-16(c_0+1)=0,\ 3/10,\ 1/4
+\]
+respectively, and $w+1-Kj\ge k(\alpha-j)+j$. A nonzero solution vanishes after each substitution $Z=z_i,\ Y=P_i(X)$ because its degree is below $a$ and it has at least $a$ roots.
+
+Remove the content in $Y$, then take the primitive squarefree part in $Y$ over $C(X,Z)$. All rows still vanish except possibly those killing the content identically in $X$, whose number is bounded by its $Z$-degree. This follows by testing one nonzero coefficient in $X$. Taking squarefree parts keeps the remaining zeros by unique factorization. Positive $Y$-degrees are smaller than the characteristic.
+
+Remove all primitive factors whose roots are affine functions $A+ZB$ with $A,B\in C(X)$. Assign any rows annihilating such factors to one of them. Each factor is a cleared linear equation with coefficients having no common factor in $C[X]$ and leading coefficient independent of $Z$. Two assigned slopes give $A,B\in F[X]$ of degree at most $K$ by subtraction and interpolation. Singleton factors count as exceptions.
+
+Call a graph rich if assigned at least 160 slopes. If there are $b$ rich graphs the residual polynomial $Q$ satisfies
+\[
+ \deg_Y Q\le d=d_0-b,\quad \deg_{Z,Y} Q\le c=c_0-b,\quad
+ \operatorname{wt}_{1,0,K}Q\le W=w-bK .
+\]
+These degrees add on products. Each rich graph costs one of each ordinary degree and weight $K$. The content exceptions cost at most $c$, and weak affine factors at most $159d$ rows. If $Q$ is constant the count is finished.
+\newpage
+\hd{4. A logarithmic derivative}
+Assume $m=\deg_YQ>0$. Put
+\[
+ R=\Res_Y(Q,Q_Y),\quad B_*=\operatorname{rad} R,\quad
+ \der=(B_*)_X\partial_Z-(B_*)_Z\partial_X .
+\]
+Here the radical is the product of distinct irreducible polynomial factors, or one for a constant. Primitivity and squarefreeness give $R\ne0$. Its degrees in $X,Z$ are at most
+\[
+            U=(2d-1)W-Kd^2,\qquad V=(2d-1)c.
+\]
+Indeed each Sylvester term uses $2m-1$ coefficients whose original $Y$ indices add to $m^2$, as follows by scaling $Y$ and accounting for the derivative. Each index $j$ costs at most $W-Kj$ in $X$. Increasing $m$ to $d$ only enlarges the bound since $W\ge Kd$.
+
+Remove at most $V$ slopes annihilating $R$ identically in $X$. The surviving nonlinear rows have nonzero separants. Their rational tangents are
+\[
+                     T_i=-Q_Z(X,z_i,P_i)/Q_Y(X,z_i,P_i).
+\]
+Choose $\tau\in C$ outside the sites and all roots of these separants. Change to $t=1/(X-\tau)$, replacing $Q$ by $t^{w'}Q(\tau+1/t,Z,Y/t^K)$ with $w'$ its actual weight. Replace each $P_i$ and the two received values by their transforms multiplied by $t^K$. This preserves matches and the degree caps. Primitivity follows by localization and the choice of $w'$, excluding a common factor $t$. Squarefreeness, the absence of affine roots and the nonvanishing of the specialized resultants persist by the invertible substitution. Each transformed tangent is $t^K T_i(\tau+1/t)$ with pole order at infinity at most $K$. Rename $t$ as $X$ and recompute $R,B_*,\der$.
+
+Let $y_1,\ldots,y_m$ be the distinct roots of $Q$ in a splitting field of $C(X,Z)$. Implicit differentiation extends $\der$ uniquely to that field. For any constant $\lambda$ with $A=Q(X,Z,\lambda)\ne0$, put $H_j=A/(y_j-\lambda)$. We need
+\[
+          \chi(S,s)=\prod_j(S-H_j-s\der H_j)\in C[X,Z,S,s]. \tag{1}
+\]
+The case $s=0$ follows from
+\[
+             \chi(S,0)=S^m Q(X,Z,\lambda+A/S)/A. \tag{2}
+\]
+The right side is monic and polynomial by expansion. Also $H_j$ is polynomial in $y_j$ with base-polynomial coefficients by subtracting the values at $y_j$ and $\lambda$.
+\newpage
+\hd{5. Why the derivative introduces no denominator in (1)}
+Symmetry puts the coefficients of $\chi$ in $C(X,Z)$. Test an arbitrary irreducible polynomial $\pi(X,Z)$ for possible denominators. At least one partial derivative of $\pi$ is nonzero since $C$ is perfect. If $\pi_X\ne0$ take a root $\xi$ of $\pi$ over $C(Z)$ in its separable closure and set $X=\xi+u$. The order in $u$ of a substituted rational function is its exponent at $\pi$, by simplicity of the root and divisibility in $C(Z)[X]$. Interchange $X,Z$ if needed.
+
+The derivation on the coefficient field extends by implicit differentiation. More explicitly, in the first chart put $\der Z=(B_*)_X$ and
+\[
+             \der u=-(B_*)_Z-\xi'(Z)(B_*)_X
+\]
+after the substitution. On ordinary power series act by coefficient differentiation multiplied by $\der Z$, plus differentiation in $u$ multiplied by $\der u$. Both multipliers are power series.
+
+If $\pi\nmid R$, the leading coefficient and resultant are units. All roots $y_j$ are ordinary power series, since the distinct constant roots lift one coefficient at a time. The constant roots lie in the chosen coefficient field since the degree is at most five and the characteristic is larger. This proves regularity of $H_j,\der H_j$ here.
+
+If $\pi\mid R$, the product rule gives $\pi\mid\der\pi$ since $\der B_*=0$ and each factor occurs once. Hence $\der u$ is divisible by $u$. In this case $\der$ preserves series in $u^{1/e}$ for any $e$ prime to the characteristic, by setting $\der(u^{1/e})=u^{1/e}\der u/(eu)$.
+
+\lead{Small-degree splitting.} Any monic equation of degree $h\le5$ over our power series ring splits into such series. If its reduction has two distinct roots, split into coprime monic factors and lift the factorization one coefficient at a time. For reduced factors $f_1,f_2$ the correction map $(a,b)\mapsto af_2+bf_1$ with degrees below the respective factor degrees is injective by coprimality and bijective by dimension. Induct on the degree.
+
+Otherwise translate to kill the coefficient of degree $h-1$ by dividing by $h$. The reduction becomes $S^h$. If all lower coefficients are zero we are done. For lower coefficients $a_i$ take $\beta=\min_{i<h,\ a_i\ne0}\ord_u(a_i)/(h-i)$. Substitute $S=u^\beta L$ and divide by $u^{h\beta}$. Now the reduction has a nonzero lower coefficient and no degree-$(h-1)$ term, so has two distinct roots. Continue the induction in the new uniformizer. All ramification denominators have prime factors at most five.
+
+Apply this to (2). Each $H_j,\der H_j$ is regular, proving (1) in the last case too.
+\newpage
+\hd{6. Total pole budget and the site test}
+For a surviving row, write $H_i$ for the substitution of its $P_i$ and similarly $(\der H)_i$ for the substituted derivative. The latter is polynomial in $X$. Indeed, the leading coefficient in $s$ of $\chi(sS,s)$ is monic in $S$ and annihilates it. Specialization is legitimate because $H$ is polynomial in the root and $\der H$ has only the separant in its denominator. Identities valid at all roots descend after clearing denominators by squarefreeness and Gauss's lemma. A rational root of a monic equation over $C[X]$ is polynomial.
+
+For a finite $x$, let $c_i(x)$ be the minimum order there of the $Y$-coefficients of $Q(X,z_i,Y)$. Choose $\lambda\ne P_i(x)$ such that $\ord_x A(X,z_i)=c_i(x)$, avoiding finitely many constants. Then $H_i$ has order $c_i(x)$. Differentiate $(y-\lambda)H=A$. It follows that
+\[
+              (\der y)_i=(B_*)_X T_i-(B_*)_Z P_i'
+\]
+has pole order at most $c_i(x)$. Also $Q_Y(X,z_i,P_i)$ divides $R(X,z_i)$ by the resultant identity. Thus the pole order of $T_i$ is bounded by
+\[
+ c_i(x)+\gamma_i(x),\quad
+ \gamma_i(x)=\min(\ord_x R(X,z_i),\ord_x (B_*)_X(X,z_i)).
+\]
+Use order $+\infty$ for a zero polynomial.
+
+\lead{Sum over all rows.} We have
+\[
+                \sum_{i,x}c_i(x)\le2Wc,\qquad
+                \sum_{i,x}\gamma_i(x)\le2UV. \tag{3}
+\]
+For the first, take two coprime constant linear combinations of the $Y$-coefficients of $Q$. Choose the first nonzero on every surviving slope, and the second also avoiding each irreducible factor of the first. Such choices exist by primitivity over the infinite field $C$. Take their $X$-resultant. For the second remove all $Z$-only factors from $R$. If the remainder is constant all $\gamma_i(x)$ vanish. Otherwise its irreducible factors have positive $X$-degree $\le U<23k$ by Section 7. Each has nonzero $X$-derivative and occurs once in $B_*$. The remainder is coprime to $(B_*)_X$ and retains all finite root orders on every surviving slope. Use their $X$-resultant.
+
+In either resultant the order at a slope is at least the degree of the specialized gcd. The specialized Sylvester image lies among multiples of the gcd in the original target space, giving at least this rank deficiency. Constant row operations then show divisibility of the determinant by the corresponding power of $Z-z_i$. This works through degree drops. Two $X$-constant inputs have no finite orders to count. The stated bounds follow from the respective bidegrees.
+\newpage
+\hd{6. The site test, continued}
+At a site $x$ write $l=f(x)+Zg(x)$ in the current chart, and factor
+\[
+                 Q(x,Z,Y)=(Y-l)^j M(Z,Y),\qquad M(Z,l)\ne0.
+\]
+Primitivity precludes divisibility by $X-x$. Lose at most $c$ slopes annihilating $M(Z,l)$. If $j=0$ there are no other matches. If $j=1$, at any remaining match implicit differentiation gives $T_i(x)=g(x)$.
+
+For $j\ge2$ one has $X-x\mid R$, so $(B_*)_X(x,Z)\ne0$ and $(B_*)_Z(x,Z)=0$. Lose at most $V$ more slopes annihilating $(B_*)_X(x,Z)$. At a surviving match $P_i(x)=l(z_i)$, choose $\lambda\ne l(z_i)$ with $A(x,z_i)\ne0$. Such a choice exists since $M(z_i,l(z_i))\ne0$. Here $c_i(x)=\gamma_i(x)=0$, so $T_i$ is regular. Define
+\[
+                          h(Z)=A(x,Z)/(l(Z)-\lambda).
+\]
+In $C(Z)[S,s]$ one has
+\[
+             (S-h-s (B_*)_X(x,Z)h')^j\ \mid\ \chi(S,s)(x,Z). \tag{4}
+\]
+To see this, use the series of Section 5 with $u=X-x$. Precisely $j$ roots in (2) have constant term $h$, since the substitution $\lambda+A/S$ is invertible at this nonzero root. For each the constant term of $\der H$ is $(B_*)_X(x,Z)h'$ since $\der u$ is divisible by $u$. This proves (4).
+
+Division by the indicated monic polynomial in $S$ uses only coefficients regular at $z_i$. Specialize there. At $s=0,S=h(z_i)$ the quotient is nonzero, since (2) and $M(z_i,l(z_i))\ne0$ give multiplicity exactly $j$. But the row supplies a root $S=h(z_i)+s(\der H)_i(x)$ of (1). It must annul the linear factor in (4), since substituting it into the quotient gives a polynomial in $s$ with nonzero constant term. Hence
+\[
+                      (\der H)_i(x)=(B_*)_X(x,z_i)h'(z_i).
+\]
+Comparing the derivative of $(y-\lambda)H=A$ with that of $(l-\lambda)h=A(x,Z)$ gives $T_i(x)=g(x)$ since $(B_*)_X(x,z_i)$ and $h(z_i)$ are nonzero.
+
+\lead{Undoing the chart.} Each tangent can now be written in the original coordinates with a denominator of degree $\le e_i$ and numerator of degree $\le K+e_i$, where $e_i$ is its finite pole sum in the transformed chart. Indeed its pole at infinity had order at most $K$. Multiply by $(X-\tau)^K$, substitute $1/(X-\tau)$ in the transformed tangent, and clear $(X-\tau)^{e_i}$. The retained matches are regular and again have $T_i(x)=g(x)$.
+\newpage
+\hd{7. Counting the nonlinear rows}
+For $s$ surviving nonlinear rows, let $m_x,h_x$ be the counts of scalar and retained matches. Then $m_x\le h_x+L$ with $L=V+c$. Put $E_0=2Wc+2UV$, so $\sum e_i\le E_0$ by (3).
+
+At a retained match for row $i$ and a scalar match for $j$, one has
+\[
+                       P_i+(z_j-z_i)T_i-P_j=0.
+\]
+After clearing the denominator the degree is at most $K+e_i$. For fixed $i$ at most $c$ indices $j$ can give the zero polynomial. Indeed each such $z_j$ must solve $Q(X,Z,P_i+(Z-z_i)T_i)=0$ over $C(X)$ in the original chart. This polynomial has degree at most $c$ and is nonzero since all affine roots were removed.
+
+Counting ordered pairs and using $\sum_x m_x\ge as$ gives
+\[
+        a^2s^2/n-asL\le\sum_x m_xh_x
+              \le Ks^2+s\big(E_0+(n-K)c\big).
+\]
+The lower inequality follows from convexity of $m(m-L)$ if $as/n\ge L$ and is trivial otherwise. For the upper, charge $K+e_i$ per comparison and an extra $n-K$ per identity. Solving gives
+\[
+       s\le\left\lfloor
+       \frac{n(aL+E_0+(n-K)c)}{a^2-nK}\right\rfloor. \tag{5}
+\]
+Add $c+V+159d$ for the other exceptions. When $d=0$, use just $c$. The resulting bounds on all rows outside rich assignments are
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$\alpha$ and $b$ &0&1&2&3&4&5\\\midrule
+6 &2721&1182&437&7&--&--\\
+$53/10$ &20455&10989&5409&2508&1202&25\\
+$21/4$ &32414&17446&8573&3969&1941&42\\\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility set $\rho=1023/1024$, $\bar W=\alpha-b\rho$ and $\bar U=(2d-1)\bar W-\rho d^2$. Then $W/k\le\bar W$ and $U/k\le\bar U<23$ when $d>0$. In (5) substitute $a/k=\alpha$, $E_0/k=2\bar Wc+2\bar U V$, $(n-K)/k=16-\rho$ and $nK/k^2=16$ to obtain an upper bound. The expression decreases in $a$ for $a^2>nK$. All comparisons are checked with fractions in \texttt{Constants.py}.
+\newpage
+\hd{8. Finishing the upper bounds}
+For a rich graph write $t_i$ for the number of joint sites and $h_i$ for its assigned slopes. Each witness needs a match outside the joint set or it would lift to a joint fit. Each outside site supports at most one such slope on this graph. Thus
+\[
+ h_i\max(1,a-t_i)\le n-t_i,\quad h_i\le r+1,\quad
+ t_i\ge a-r/(h_i-1). \tag{6}
+\]
+In particular $t_i>5.17k$ in the main interval and $t_i>5.93k$ at $r=10k-1$. For $b\le2$, the table and $b(r+1)$ give the desired upper bounds directly. In the third row use $r>10.7k$.
+
+\lead{Coverage.} Regard the distinct graph pairs as points over $C(X)$. If a square evaluation matrix on some of these points uses monomials of total degrees summing to $v$, its determinant has $X$-degree at most $vK$. At a site where $j\ge1$ selected graphs are joint, subtracting one of those rows from the others gives vanishing order at least $j-1$. For a nonzero determinant the selected joint union therefore has size at least $\sum_i t_i-vK$.
+
+For three noncollinear points use $1,A,B$ and $v=2$. For four points not all collinear these three columns are independent and a quadratic extends them to rank four. Indeed, for each chosen point a line through two of the other three can be chosen to avoid it, then multiplied by a line through the remaining point avoiding it. Hence columns through degree two span the four evaluation coordinates. With $v=4$ the lower bound exceeds $16k$. Thus any four rich graphs must be collinear, forcing all rich graphs onto one line when $b\ge4$.
+
+\lead{Collinear case.} If $b\ge3$ and all are collinear, let $H$ count sites outside their joint union. At a site inside the union, use a joint graph as origin. Evaluating the zero area determinants shows that all nonzero mismatch vectors there are proportional. This site supports at most one cancellation slope across all rich graphs. There are at most $n+(b-1)H$ assigned slopes. Pairwise joint intersections have size at most $K$ by polynomial subtraction. For $b=3$ use $H\le n-3(5.17k)+3K<3.49k$, and for $b\ge4$ use $H\le n-4(5.17k)+6K<1.32k$. Adding the table gives less than $30k$. At $r=10k-1$ use $b=3$ and $H<1.21k$, giving less than $23k$.
+\newpage
+\hd{8. Three noncollinear graphs}
+Only $b=3$ noncollinear remains. Let $H$ count sites outside these three joint sets. A message on none of their projections at its slope agrees at most $K$ times on each joint set, by subtraction from the projected message. Thus it has at most $H+3K$ matches.
+
+\lead{Main interval.} If any $t_i\le a-2$, (6) gives $h_i\le(r+2)/2$, saving at least $r/2\ge5k$ against $r+1$. This exceeds the allowance for $b=3$ of at most $3969$ in Section 7. Otherwise every $t_i\ge a-1$. The determinant bound yields
+\[
+                      H+3K\le n-3(a-1)+5K
+                           =21k-3a-2<a .
+\]
+Every witness is on a projection of one of the three graphs. Reassign them all and use (6) to obtain $3(r+1)$.
+
+\lead{Preceding radius.} At $r=10k-1$ we have $a=6k+1$. The estimates $t_i>5.93k$ and $H\le n-\sum_i t_i+2K$ again give $H+3K<a$. Reassign all rows. Moreover $\sum_i t_i\le n+2K=18k-2$. Either two graph counts $t_i$ are at most $6k-1$ or one is at most $6k-2$. In the first case (6) caps two assigned counts at $5k$ each. In the second it caps one at $\lfloor(10k+2)/3\rfloor$. Each remaining count is at most $10k$. This proves the theorem.
+
+\hd{9. The dyadic field screen}
+Suppose $k=2^j$ for $10\le j\le40$, $n\mid q-1$ and the budget in Section 1 lies in the stated interval. Then
+\[
+                 4n^2<23k\,2^{128}<q<33k\,2^{128}<2^{180}.
+\]
+Write $q=p^e$, $e<180$, and $d'=2^{\nu_2(e)}$. For odd $e$, $n\mid p-1$ by the geometric sum. Otherwise repeated differences of squares give
+$\nu_2(q-1)=\nu_2(p-1)+\nu_2(p+1)+\nu_2(e)-1$. One of the first two valuations is one. Thus $n/d'$ divides one of $p\pm1$.
+
+The exact loop in \texttt{Constants.py} enumerates integers $p=i(n/d')\pm1\le23k$ obeying the size and congruence conditions. The only candidates are $327679$, $327681$, $393215$, $393217$, $67108863$, $67108865$, $2^{43}-1$ and $2^{43}+1$, with respective proper divisors $11,3,5,11,3,5,431,3$. Thus $p>23k$ as required.
+\newpage
+\hd{10. Formal verification boundary}
+Take $k=2048,\ n=32768,\ q=65537^9$ and $a=10921$. The field contains the subgroup of size $n$. The integer budget is $65545$.
+
+\lead{Unconditional Lean statements.} The proof in \texttt{Endpoint.lean} constructs witnesses to at least $65547$ bad slopes at $r=21848$. This works without the upper-bound argument. The separate \texttt{Example.py} enumerates explicit slope records using $X^9+X+10$ for the extension. For pairs admitting three noncollinear graphs with at least $10696$ joint sites each, \texttt{Triangle.lean} proves the exact maximum $3(r+1)$ for every $21845\le r\le21852$. This restricted class is fixed before varying $r$.
+
+\lead{What the general paper proof supplies.} At $a=10921$ one can tighten the support in Section 3 to $w=10920,\ d_0=5,\ c_0=24$ with surplus 95. Remove all affine factors as before, keeping every one assigned at least two slopes. The discarded content and singleton costs sum to at most 24 since each consumes at least one unit of total $(Z,Y)$-degree per charged slope. Using the original caps without reduction gives
+\[
+ U=47105,\qquad V=216,\qquad E_0=20873520,\qquad L\le264.
+\]
+The content, singleton and resultant exceptions total at most $240$. For the surviving nonlinear rows, take $M_i$ the scalar matches and $N_i$ the retained ones. Express the tangents as $A_i/B_i$ in the original chart over $C$. Let $I_i$ consist of rows making the comparison polynomial in Section 7 identically zero. These data satisfy the structure in \texttt{Tangents.lean}, with $|I_i|\le24$ and $\sum e_i\le E_0$.
+
+\lead{Checked implication.} In \texttt{Bridge.lean}, \texttt{Interval.from\_algebra} assumes this decomposition exists for every hypothetical set of $65545$ bad slopes. Under that hypothesis Lean bounds the surviving nonlinear count by $15378$ and hence all exceptions by $15618$. It then proves that the unrestricted maximum at $21847$ is $65544$, and the last safe integer is $21847$. The Lean endgame uses $256$ as the richness threshold and allows up to $18000$ exceptions. The alternate paper in \texttt{alternatives/four} targets this latter allowance directly.
+
+The algebra producing the decomposition in Sections 3--7 is a paper argument. The formal development checks neither this extraction nor the general theorem for all $k$. The listed bounds on the number of exceptions use different hypotheses from the restricted triangle result above.
+\newpage
+\hd{11. Relation to previous work}
+\lead{Problem and counting conventions.} The target is mutual correlated agreement as in \href{https://eprint.iacr.org/2026/680}{Arnon, Boneh and Fenzi}. The set in Section 1 may be any qualifying agreement set. A joint lift on a larger set would restrict to a lift there. This explains why an extra agreement outside a joint set in Section 2 suffices. See also \href{https://opencryptology.org/2026/1463}{Chojecki on exact thresholds} and the \href{https://opencryptology.org/2026/1479}{related conjectures}.
+
+\lead{Lower bound.} The \href{https://starks.provably.fast/threads/bt1_82fc7ada9c92d71d616ae639}{October 8 public discussion, post 7, Theorem L$'$} and its \href{https://starks.provably.fast/threads/bt1_b4f9c8159f46f8745e1e901d}{linear MDS extension} give a lower bound $m(r+1)$ with
+\[
+                    m=\left\lfloor\frac{n-k+2}{a-k+1}\right\rfloor
+\]
+under their stated field-size assumptions. At the concrete field in Section 10 they already imply the lower counts $65544$ and $65547$. At $n=16k,\ r=10k$ this formula gives two. The triangle of Section 2 realizes three at that integer. It is a special case of the label constructions in \texttt{blocks/Cycle.md}. No claim of priority is made.
+
+\lead{Direct test at the first jump.} At $r=20480$, take the $32768$ powers of $9$ in $\F_{65537}$, with the first $2045$ as core, the next three as labels, and the rest in three equal consecutive blocks. Let $\theta$ be the residue of $X$ modulo $X^9+X+10$. Evaluate Section 2 with $t_i=\theta^i$, $u_i=\theta^{i+3}$ for $0\le i<3$ in the second coordinate and their $65537$th powers in the first. The coefficients $1,\theta,\ldots,\theta^5$ are linearly independent over the base field. Every second-coordinate mismatch $v$ is nonzero and its slope is $-v^{65536}$. Equality of slopes means the ratio belongs to the base field, precisely the proportionality excluded in Section 2. The base-field locator cancels. The script \texttt{Boundary.py} counts $61443$ distinct slopes directly, compared with $40962$ from the cited formula.
+
+\lead{Upper bound.} \href{https://opencryptology.org/2026/2056}{Dao, Kominers and Thaler} give an interpolation approach that counts affine families and exceptional rows. The present argument aims for exact constants in a particular interval. Sections 4--7 bound the aggregate poles of a single derivative along the slope direction, obtain simultaneous matches and count ordered pairs. Section 8 treats the cases when a few rich graphs might account for essentially all slopes. The calculation for one published parameter choice in \texttt{blocks/Compare.py} is a comparison to that choice only.
+
+\lead{Scope.} The size and characteristic assumptions, the radius interval and the restriction to rate $1/16$ are essential to the claims made here. There is no claim of a uniform bound beyond Johnson, a resolution for all fields and rates, or a specific monetary award.
+
+\hd{Reproduction}
+The archive includes the \LaTeX{} source, the exact arithmetic in \texttt{Constants.py}, 15 Lean modules, verification transcripts and an independent four-graph argument. See the README for the compiler version and reproduction instructions. All files are intended for mathematical review.
+\end{document}

@@ -1,0 +1,77 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking ReedSolomonMCA
+'MCA.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.finite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.threshold128' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SmoothExamples
+'MCA.smooth4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.smooth8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.smooth16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitCount
+'MCA.Orbit.quotient_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitSep
+'MCA.Orbit.marked_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FieldFibers
+Checking FixedCore
+Checking Koala
+'MCA.Orbit.orbit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Orbit.koala2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Orbit.koala4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Orbit.koala8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Orbit.koala16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Orbit.koala_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Orbit.koala_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExactInterval
+'MCA.shift_det_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.normalize_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.thin_locator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.below_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.small_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.below_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.count_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.quarter_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerMCA
+'MCA.Higher.power_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HalfRate
+'MCA.Higher.interior_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Higher.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Higher.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Higher.half_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Higher.smooth2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InterleavedLists
+'MCA.list_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.list_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.list_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.list_free_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.list_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.list_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.list_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.list_at_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.grid_cut' depends on axioms: [propext]
+Checking GoldList
+'MCA.Orbit.partial_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Orbit.gold20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Orbit.gold32' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FoldSign
+'MCA.Fold.sign_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FoldCount
+'MCA.Fold.folded_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FoldGeometry
+'MCA.Fold.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FoldLift
+Checking FoldConvert
+'MCA.Fold.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mersenne
+'MCA.Fold.m31_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Fold.m31_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Fold.m31_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pullback
+'MCA.Pullback.iff_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Pullback.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCA.Pullback.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+All nineteen Lean files compiled in a fresh directory.

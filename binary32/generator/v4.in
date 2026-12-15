@@ -1,0 +1,107 @@
+typedef struct { uint64_t v; int e; unsigned extra; uint32_t guard; } estimate;
+static inline int32_t high32(int32_t x,int32_t y){return (int32_t)(((int64_t)x*y)>>32);}
+static inline int64_t wide_high(int64_t a,int32_t x){
+    return (a>>32)*(int64_t)x+(((int64_t)(uint32_t)a*x)>>32);
+}
+static inline estimate panel_at(unsigned index,int32_t t){
+    const sheet *p=tables+index;
+    int32_t v=p->j+high32(t,p->k);v=p->h+high32(t,v);
+    v=p->f+high32(t,v);v=p->d+high32(t,v);
+    int64_t c=p->c+(((int64_t)t*v)>>26), b=p->b+wide_high(c,t);
+    estimate r={(uint64_t)(p->a+wide_high(b,t)),p->exponent,p->extra,p->guard};return r;
+}
+static inline estimate oct(const group *base,unsigned mant,unsigned ex){
+    group g=base[ex];int32_t t=(int32_t)((mant<<(9U+g.bits))^0x80000000U);
+    return panel_at((unsigned)g.first+(mant>>(23U-g.bits)),t);
+}
+static inline uint64_t mul46(uint64_t v,uint64_t m){
+    uint64_t a=(uint32_t)v,b=v>>32,c=(uint32_t)m,d=m>>32;
+    uint64_t lo=a*c, mid=b*c+(lo>>32), more=(uint32_t)mid+a*d;
+    return ((b*d+(mid>>32)+(more>>32))<<18)|((uint32_t)more>>14);
+}
+/* Round the estimated dyadic value to a binary32 word and flag any midpoint in the error bound. */
+/* Normal results use one 32-bit rounding remainder. Subnormals use the full-width branch. */
+static inline uint32_t rounded_bits(uint64_t v,unsigned sh,uint32_t error,bool *amb){
+    if(__builtin_expect(sh<32U,1)){
+        uint32_t half=1U<<(sh-1U),rem=(uint32_t)v&((half-1U)+half);
+        *amb=(rem-half+error<=error*2U);
+        return (uint32_t)(v>>sh)+(rem>=half);
+    }
+    if(sh>63U){*amb=false;return 0;}
+    uint64_t half=1ULL<<(sh-1U),rem=v&((half-1U)+half);
+    *amb=(rem-half+error<=(uint64_t)error*2U);
+    return (uint32_t)(v>>sh)+(rem>=half);
+}
+static inline uint32_t pack(estimate a,bool *amb){
+    uint32_t high=(uint32_t)(a.v>>a.extra);
+    int bit=high>=0x40000000U?30:high>=0x20000000U?29:high>=0x10000000U?28:high>=0x08000000U?27:26;
+    int exponent=bit+a.e-31;
+    unsigned sh=(unsigned)(bit-23)+a.extra;
+    if(__builtin_expect(exponent< -126,0))return rounded_bits(a.v,(unsigned)(-149-a.e+31)+a.extra,a.guard,amb);
+    uint32_t q=rounded_bits(a.v,sh,a.guard,amb)+((uint32_t)(exponent+126)<<23);
+    return q>0x7f800000U?0x7f800000U:q;
+}
+static inline uint32_t from_one(estimate a,int twice,int result_e,bool *amb){
+    unsigned shift=(unsigned)(31+(int)a.extra-a.e-twice-23+result_e);
+    uint32_t q=rounded_bits(a.v,shift,a.guard,amb);
+    return ((uint32_t)(result_e+126)<<23)+(1U<<(23-result_e))-q;
+}
+static inline uint32_t adjust(uint32_t x,uint32_t v,const uint32_t *keys,const uint32_t *dir,unsigned n){
+    unsigned lo=0,hi=n;
+    while(lo<hi){unsigned mid=lo+((hi-lo)>>1);if(keys[mid]<x)lo=mid+1;else hi=mid;}
+    if(lo<n && keys[lo]==x){if((dir[lo>>5]>>(lo&31U))&1U)return v+1;return v-1;}
+    return v;
+}
+static inline uint32_t num_sigmoid(uint32_t w,bool *amb){
+    uint32_t m=w&0x7fffffffU;bool neg=(w>>31)!=0;*amb=false;
+    if(m>0x7f800000U)return w|0x00400000U;
+    if(m<=0x32800000U)return 0x3f000000U;
+    if(!neg && m>=0x41900000U)return 0x3f800000U;
+    if(m>=0x42d00000U)return 0;
+    unsigned exp=m>>23;uint32_t mant=m&0x7fffffU;
+    if(m<=0x3a000000U){unsigned sh=(neg?127U:128U)-exp;
+        uint32_t n=((mant|0x800000U)+((1U<<(sh-1))-1U))>>sh;
+        return neg?0x3f000000U-n:0x3f000000U+n;}
+    estimate a=oct(g_table,mant,exp-100);
+    return neg?pack(a,amb):from_one(a,0,-1,amb);
+}
+static inline uint32_t num_tanh(uint32_t w,bool *amb){
+    uint32_t m=w&0x7fffffffU,sign=w&0x80000000U;*amb=false;
+    if(m>0x7f800000U)return w|0x00400000U;
+    if(m<=0x39000000U)return w;
+    if(m>=0x41200000U)return sign|0x3f800000U;
+    unsigned exp=m>>23,frac=m&0x7fffffU;
+    if(m<0x3e800000U)return sign|pack(oct(t_small,frac,exp-114),amb);
+    estimate a=oct(g_table,frac,exp-99);
+    /* Raw words bracketing atanh(1/4) and atanh(1/2), the only crossed binades. */
+    int exponent=m<0x3e82c578U?-3:m<0x3f0c9f54U?-2:-1;
+    return sign|from_one(a,1,exponent,amb);
+}
+static inline uint32_t num_exp(uint32_t w,bool *amb){
+    uint32_t m=w&0x7fffffffU;bool neg=(w>>31)!=0;*amb=false;
+    if(m>0x7f800000U)return w|0x00400000U;
+    if(m<=0x32800000U)return 0x3f800000U;
+    if(!neg&&m>=0x42b17218U)return 0x7f800000U;
+    if(neg&&m>=0x42d00000U)return 0;
+    unsigned ex=m>>23, frac=m&0x7fffffU;
+    /* Enclose the quadratic remainder of exp around one in units of an input mantissa bit. */
+    if(m<0x38800000U){
+        unsigned sh=127U-ex-(unsigned)neg;
+        uint32_t mant=frac|0x800000U,half=1U<<(sh-1U),lo=mant&((half-1U)+half);
+        uint32_t bound=ex>102U?1U<<(ex-102U):1U;
+        bool up=neg?lo>half:lo>=half;
+        if((neg && (!up || lo-half>bound)) || (!neg && (up || half-lo>bound))){
+            uint32_t n=(mant>>sh)+(uint32_t)up;return neg?0x3f800000U-n:0x3f800000U+n;
+        }
+    }
+    if(m<0x41000000U)return pack(oct(neg?en_small:ep_small,frac,ex-100),amb);
+    uint64_t q=(uint64_t)(frac|0x800000U)<<(ex-122U);int n=(int)(q>>28);
+    frac=(uint32_t)q&0x0fffffffU;
+    if(neg){n=-n-(frac!=0);frac=(0U-frac)&0x0fffffffU;}
+    estimate a=panel_at(FRAC_OFFSET+(frac>>23),(int32_t)((frac<<9)^0x80000000U));
+    if(n){factor f=whole[n+104];a.v=mul46(a.v,f.scale);a.e+=f.exponent;a.guard+=(uint32_t)(a.v>>44)+4;}
+    return pack(a,amb);
+}
+uint32_t eik_sigmoid(uint32_t w){bool amb;uint32_t v=num_sigmoid(w,&amb);return amb?adjust(w,v,key_sigmoid,dir_sigmoid,N_sigmoid):v;}
+uint32_t eik_tanh(uint32_t w){bool amb;uint32_t v=num_tanh(w,&amb);return amb?adjust(w&0x7fffffffU,v,key_tanh,dir_tanh,N_tanh):v;}
+uint32_t eik_exp(uint32_t w){bool amb;uint32_t v=num_exp(w,&amb);return amb?adjust(w,v,key_exp,dir_exp,N_exp):v;}

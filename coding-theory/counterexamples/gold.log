@@ -1,0 +1,12 @@
+list L 44269181764731172241787934326990477 t 7687 J 18447548193055621712
+n=2^20: a=540672, extra=1, first unsafe radius at most 507904/1048576
+n=2^21: a=1081345, extra=2, first unsafe radius at most 1015807/2097152
+n=2^23: a=4325383, extra=8, first unsafe radius at most 4063225/8388608
+n=2^32: a=2214596876, extra=4365, first unsafe radius at most 2080370420/4294967296
+MCA L 40915455873463659193167636271915441 t 8317 J 18447366387210717726
+n=2^20: a=548863, extra=0, first unsafe radius at most 499713/1048576
+n=2^21: a=1097728, extra=1, first unsafe radius at most 999424/2097152
+n=2^23: a=4390918, extra=7, first unsafe radius at most 3997690/8388608
+n=2^32: a=2248150977, extra=4034, first unsafe radius at most 2046816319/4294967296
+list small check: J 4 extra 2 a 161
+MCA small check: J 2 extra 2 a 177

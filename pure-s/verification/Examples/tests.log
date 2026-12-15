@@ -1,0 +1,3 @@
+cut agreement 140 parameter cases, 85073 distinct history/target pairs by case
+coverability negative control: @s would leave a balance of one
+one-zero-vector gadget 60 control configurations, 19 vectors

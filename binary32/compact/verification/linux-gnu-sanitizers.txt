@@ -1,0 +1,14 @@
+GUEST_BOOTED
+gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0
+d2f37477eb8de6017a9f3fe7a7cc96c56149c2f47ddb1890c7e6131ef2fe89c3  v4.c
+9d44e4100c4f0340f9b825393cc64bd64eae6ccdde8ece146df9464bd4a5c0c2  exp.digest
+a62545e4b3067576aa72b26eca71d60f20f8db9774f58fadb45dd0c5a4d69e95  sigmoid.digest
+6596c8553a866cac76ac119eb05c832788d10d1e972ee32bbae35f513b21c34a  tanh.digest
+GUEST_CHECKER_READY
+START sigmoid
+{"fn":"sigmoid","complete":true,"range_complete":true,"chunk_lo":0,"chunk_hi":4096,"words_checked":4294967296,"mismatches":0,"seconds":147.9,"examples":[]}
+START tanh
+{"fn":"tanh","complete":true,"range_complete":true,"chunk_lo":0,"chunk_hi":4096,"words_checked":4294967296,"mismatches":0,"seconds":151.5,"examples":[]}
+START exp
+{"fn":"exp","complete":true,"range_complete":true,"chunk_lo":0,"chunk_hi":4096,"words_checked":4294967296,"mismatches":0,"seconds":148.1,"examples":[]}
+GUEST_ALL_PASSED

@@ -1,0 +1,4 @@
+S step 475 raw length 233041 control and queue (0, [0])
+S step 2126 raw length 1207105 control and queue (1, [0])
+S step 9814 raw length 6854897 control and queue (2, [0])
+All 300 gate snapshots read, all three successes confirmed by the literal raw stream.

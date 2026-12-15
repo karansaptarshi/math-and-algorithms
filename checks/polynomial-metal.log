@@ -1,0 +1,6 @@
+Metal device=Apple M1 Pro N=32768 W=868 RNS primes=57
+case=0 all_coefficients_match GPU_seconds=0.0322453
+case=1 all_coefficients_match GPU_seconds=0.0278944
+case=2 all_coefficients_match GPU_seconds=0.0252898
+case=3 all_coefficients_match GPU_seconds=0.0326601
+PASS random_pairs=2 random_coefficients_compared=65536 cumulative_random_GPU_seconds=0.0579499

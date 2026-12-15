@@ -1,0 +1,25 @@
+# Translate the degree-16 Taylor series into the Chebyshev basis on [-1,1].
+# Dropping the highest Chebyshev modes reduces worst-case error on the whole panel.
+def coefficients(kind,c,h):
+    from math import comb
+    if kind=='g':a=[1/(1+mp.exp(c))]
+    elif kind=='t':a=[mp.tanh(c)]
+    else:a=[mp.exp(c)]
+    for n in range(17):
+        if kind=='g':v=sum(a[i]*a[n-i] for i in range(n+1))-a[n]
+        elif kind=='t':v=(1 if n==0 else 0)-sum(a[i]*a[n-i] for i in range(n+1))
+        else:v=a[n]
+        a.append(h*v/(n+1))
+    ch=[mp.mpf(0)]*17
+    for n,coef in enumerate(a[:17]):
+        for i in range(n//2+1):
+            k=n-2*i;ch[k]+=coef*comb(n,i)*mp.power(2,(k!=0)-n)
+    polys=[[1],[0,1]]
+    for k in range(2,8):
+        q=[0]+[2*x for x in polys[-1]]
+        for i,x in enumerate(polys[-2]):q[i]-=x
+        polys.append(q)
+    chosen=[sum(ch[k]*polys[k][i] for k in range(i,8)) for i in range(8)]
+    e=int(mp.floor(mp.log(a[0],2)))+2;sc=mp.power(2,62-e)
+    guard=256+int(mp.ceil((sum(map(abs,ch[8:]))+5*abs(a[17]))*sc))
+    return [int(mp.nint(x*sc)) for x in chosen]+[0,0,0],e,guard

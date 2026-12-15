@@ -1,0 +1,5 @@
+# Preserve line endings for files covered by the archived SHA-256 lists.
+* -text
+*.pdf binary
+*.digest binary
+*.csv -diff

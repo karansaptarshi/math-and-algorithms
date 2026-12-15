@@ -1,0 +1,7 @@
+modulus coefficients, low first [10, 1, 0, 0, 0, 0, 0, 0, 0, 1]
+field size 22303807926762253812938859060411589043224577 budget 65545
+length 32768 dimension 2048 errors 21848 agreements 10920
+joint class sizes [10919, 10919, 10919] spare 11
+distinct certified slopes 65547
+word SHA256 190eb61f8dff4beb4e1686ef319d863cf2706bcb2e0ae9fd0b7b8986c839ee78
+witness SHA256 243abc305ccd63e328be74a3a041c962320538704954ce29fa73903d788b8666

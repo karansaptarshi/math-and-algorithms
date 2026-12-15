@@ -1,0 +1,22 @@
+Althöfer’s alternating Collatz game
+Finite winning certificates through 50,000,001
+23 November 2026
+
+Every positive odd starting number from 1 through 50,000,001 has a finite winning strategy for one of the two players. This covers 25,000,001 starting positions. State 1 is treated as terminal. The checker verified 86,424,490 nonterminal witnesses. Some proof branches pass through numbers as large as 1,072,045,451,341. The reported maximum of 148 moves bounds the supplied strategy certificates across the verified graph.
+
+At an odd state n above 1, the legal successors are the odd parts of 3n−1 and 3n+1. A move to 1 wins immediately. The stored rank for state 1 is 1, representing a loss for the player who would move next. An even stored rank identifies a winning state with at least one odd-ranked successor of smaller rank. An odd stored rank above 1 identifies a losing state with two positive, even-ranked successors of smaller rank. Strict decrease proves termination under the winning strategy, including against an opponent trying to delay it indefinitely.
+
+The initial retrograde calculation leaves every exit from the finite graph unknown. It certifies states when the above implications establish them. The sparse extension adds proof nodes beyond that graph until every starting position in the requested prefix is resolved. The independent verifier reads the resulting files, computes the forward moves directly and checks all rank inequalities. The packaged JSON files are observed verifier and search results. The larger binary proof tables can be regenerated from the source.
+
+Reproduce on a little-endian machine with a C++17 compiler and a 64-bit operating system by running the following in the extracted folder. Allow about 1 GB of memory and 300 MB of temporary disk space.
+
+c++ -O3 -std=c++17 retrograde.cpp -o retrograde
+c++ -O3 -std=c++17 extend.cpp -o extend
+c++ -O3 -std=c++17 audit.cpp -o audit
+./retrograde 240000001 base240
+./extend 50000001 base240-ranks.u16 extend50
+./audit 50000001 base240-ranks.u16 extend50-proof.bin
+
+The sponsor credits Michael Hartisch with checking starts below one million. The €500 offer requires all positive odd starting values. These finite certificates leave infinitely many values open. No claim was submitted for this computation.
+
+Sponsor: https://althofer.de/collatz-prizes.html

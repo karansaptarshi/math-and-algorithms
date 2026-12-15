@@ -1,0 +1,6 @@
+{
+  "archive_rebuild": true,
+  "compact_sha256": "d2f37477eb8de6017a9f3fe7a7cc96c56149c2f47ddb1890c7e6131ef2fe89c3",
+  "entry_sha256": "6ded69fd11c6725a1dc3c0dd7a8ee1c5969d8f19f64ef16160497cbeb236c934",
+  "tested_by": "separate clean extraction and byte equality"
+}

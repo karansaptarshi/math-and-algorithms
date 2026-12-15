@@ -1,0 +1,12 @@
+Right-focus recurrence 100000 increments, depth 199685
+Initial length 0 trials 28 steps 523 final tokens 260965 sha256 d190b8b883ac02b28a0e6d6fb7395bc7aa4a6c5619c4f83e97c201546bcb875a
+Initial length 3 trials 14 steps 208 final tokens 112359 sha256 640e35f3ba808df9041a6622742ed4d9b94a8b7964c6b4c08bcc7ae0e91f1049
+Initial length 84 trials 8 steps 97 final tokens 87201 sha256 11623c3615aac0cd351ccce6fa2b5a6ccaab44211e2e941275957e3429f3ccc0
+Counter ['halt'] 0 [(4, (0, 0))]
+Counter ['halt'] 2 [(4, (0, 2))]
+Counter ['inc', 'halt'] 3 [(13, (1, 4))]
+Counter ['dec', 'inc', 'halt'] 1 [(64, (2, 1))]
+Counter ['inc', 'dec', 'inc', 'halt'] 1 [(132, (3, 2))]
+Counter ['dec', 'halt'] 2 [(207, (1, 0))]
+Counter ['inc'] 1 []
+One-turn stack [(475, (0, [0]))]

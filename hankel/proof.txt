@@ -1,0 +1,51 @@
+Odd determinants in every row and column of Shallit’s four-letter Hankel array
+Research note · November 23, 2026
+
+Let a be the infinite word beginning in 1 fixed by 1→12, 2→23, 3→14, 4→32. Write H(d,s) for the integer determinant with entries a[s+i+j], for 0≤i,j<d. Indices s begin at zero.
+
+Theorem. For every start s≥0 and every target order N≥1, at least one order d in [N,6N] has H(d,s) odd. For every fixed order n≥1, among any 5n consecutive starting positions at least one has H(n,s) odd.
+
+These are uniform bounds at arbitrarily large orders and shifts. Shallit’s question asks for nonzero integer determinants at every individual pair (d,s). The two quantifiers above leave that question open. No priority claim is made for the bounds.
+
+1. A finite certificate for linear prediction
+
+Work with b[i]=a[i] modulo 2. A window of length M obeys a monic recurrence of width d if each bit after the initial d bits is given by one fixed homogeneous linear function of the preceding d bits, throughout that window.
+
+Lemma. Every window of 7d consecutive bits of b violates every such recurrence of width d, for every d≥1.
+
+For d≤63 this is a finite computation. All nine adjacent pairs in the source word occur in the seventh substituted image of 1. Substituting any listed pair creates only listed adjacent pairs, which proves completeness by induction. For any desired length L, choose a power A=2^k with A+1≥L. An L-letter window beginning at offset 0,…,A−1 in an aligned A-letter block is contained in the substituted image of two adjacent letters. Enumerating these offsets and the nine pairs therefore covers every factor of length L. On each factor of length 7d, form the equations over F₂ whose rows are the d previous bits followed by the next bit. Gaussian elimination produces the contradiction 0=1 in each of the 98,343 factor checks across widths 1 through 63.
+
+For larger d, use that each letter is replaced by an aligned block of A=2^k bits. For every k≥1, the first bit of the substituted block is 0 for source letter 2 and 1 for each of 1, 3 and 4. This follows by iterating the map sending a letter to its left child.
+
+Take t successive source letters. Represent them by 4t indicators, one four-entry unit vector per letter. Suppose a fine-scale recurrence of width d≤tA holds. At a block boundary, the last d bits are a fixed linear function of these indicators. In fact, every individual bit in each substituted block is just the indicator of membership of its source letter in some subset of the four letters. Thus the next boundary bit must be a single homogeneous linear function of all 4t indicators over every boundary where the recurrence applies.
+
+The certificate checks the following three statements. For each source word of length L, its successive t-letter contexts cannot linearly predict whether the next source letter is different from 2. It checks inconsistency twice, once by reducing rows and once by testing column-span membership.
+
+    context t     source length L     distinct source words
+        20               97                    672
+        23              140                    973
+        17               80                    553
+
+Any window of LA fine bits contains an aligned start, all of the first L−1 substituted blocks beginning there, and at least the first bit of the Lth block. The first alignment costs at most A−1 bits. The boundary equations above therefore rule out a recurrence on that window whenever d≤tA.
+
+To cover all d≥64, write d=2^j v with integer j≥0 and 64≤v<128, allowing real v. For 64≤v≤80 use t=20 and A=4·2^j. For 80≤v≤92 use t=23 and A=4·2^j. For 92≤v<128 use t=17 and A=8·2^j. The corresponding L are 97, 140 and 80. In each interval tA≥d and LA≤7d. This proves the lemma.
+
+2. From recurrence failure to odd determinants at each fixed start
+
+All remaining calculations are over F₂. Write H(0,s)=1. If H(d,s)=1 with d≥1, solve the d independent linear equations for coefficients of a monic polynomial of degree d. Its residuals e_j are the predicted bit plus the observed bit at offset d+j from s. The first d residuals vanish by construction.
+
+Let e_L be the first nonzero residual. It exists by the lemma. The initial window of d+L bits follows the recurrence, so d+L<7d and L+1≤6d. Put m=L+1. In the order-m matrix, for each row r≥d replace that row by the monic combination of the original rows r−d,…,r. The transformation is unit lower triangular. Its top-left block has determinant H(d,s)=1. The bottom-left block is zero because its residual indices are less than L. The bottom-right block has zeros before its anti-diagonal and has the value e_L=1 on its anti-diagonal. It is therefore invertible. This proves H(m,s)=1 with d<m≤6d.
+
+For the first step, there is a 1 among any five consecutive bits, checked using all length-five factors. If the first 1 after s has offset j, the order-(j+1) matrix has zeros before its anti-diagonal and ones along that anti-diagonal. This gives a first odd determinant of order at most five. Iterating the preceding construction produces arbitrarily large odd orders. The first one in this construction at or above N is at most 6N.
+
+3. From recurrence failure to odd determinants at each fixed order
+
+For order one the length-five check suffices. For n≥2 suppose that H(n,s) vanishes for L=5n consecutive shifts. For a vanishing run in row r≥2, let h(j)=H(r−1,j). The Desnanot–Jacobi identity gives h(j)h(j+2)=h(j+1)² at every shift of the run. If any of the L interior values of h is 1, this identity forces all L+2 values of h on that interval, including both neighbors of the interior, to be 1. Otherwise h itself has a run of L zeros, and we descend one row. A run in row 1 would be L zero bits, which the length-five check excludes.
+
+We must therefore reach an order d≥1 such that H(d+1,j)=0 for L successive shifts j, while H(d,j) is 1 at those shifts and their next shifts. Fit the monic width-d recurrence at the first shift. The extra residual is zero since H(d+1,j)=0 and the leading order-d block is invertible. At the next shift the same coefficients meet all d fitting equations and are the unique fit there. Iterating the argument gives one recurrence throughout a window of L+2d bits. Since d<n, that window contains 7d consecutive bits. This contradicts the lemma, proving the second assertion.
+
+Reproduction
+Run python3 proof_check.py using Python 3.10 or later. The script requires only the standard library and writes proof-check.json. The second script, crosscheck.py, uses Berlekamp–Massey to check the small-width recurrence bound independently. Run python3 crosscheck.py for this second audit and 120 direct determinant spot checks. Leave Python assertions enabled for both runs.
+
+Problem statement
+Jeffrey Shallit, Problem 44 in Oberwolfach Report 37/2010, https://ems.press/content/serial-article-files/46296 .

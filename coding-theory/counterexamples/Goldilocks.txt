@@ -1,0 +1,140 @@
+Additional agreements from a second reserved fiber
+Private research note, 12 December 2026. AI-assisted, unreviewed.
+
+In the usual power-map lift, a quotient point contributes either all h
+positions or none. A second omitted fiber instead lets the received
+word offer several values of the quotient response, each on its own
+group of positions. This improves a finite lower bound without assuming
+that these responses are uniformly distributed.
+
+1. General construction
+
+Let p be prime and q a power of p. Use the multiplicative subgroup D of
+size n=sh in F_q, where s divides p-1. Denote its image by E under x ↦ x^h.
+Let k=mh, m≥1. Fix distinct points 1,b in E, and an integer 1≤t≤p-1.
+For lists put d=m-1, and for MCA put d=m. For d+2≤u≤s-2 define
+
+     L = ceil( binomial(s-2,u) / (s p^(u-d-2)) ),
+     J = ceil( t L / (p-1) ),        r = floor(h/t).
+
+Then some received word has at least J distinct list members agreeing
+on at least a=(u+1)h-1+r points, using the list value of d. Alternatively
+some pair of received words has at least J distinct MCA-bad slopes at
+the same agreement count using the MCA value of d, provided
+
+     s + m binomial(J,2) < q.
+
+The list statement holds for every positive interleaving depth, since
+the same row may be repeated in every component. These are lower bounds
+on worst-case counts, and hence upper limits on safe radii.
+
+Proof. For u-subsets U of E outside {1,b}, group the monic locators V_U
+by the u-d-2 top nonleading coefficients and the constant coefficient.
+The former belong to F_p, and the latter lies in (-1)^u E. Among the sets
+in a largest class take L and let C be one of their locators. As usual,
+
+     P_U(Y) = (C(Y)-V_U(Y))/Y
+
+are distinct of degree at most d. Each agrees on U with W(Y)=C(Y)/Y.
+At b no V_U vanishes, so P_U(b) belongs to the p-1 element set
+F_p excluding W(b). The t most frequent responses include at least
+J different sets U, by averaging. Retain J such sets. Partition tr
+of the h positions above b into t blocks of size r and assign one of
+those responses to each block. Let w(x) be this value on those blocks
+and W(x^h) elsewhere. Thus P_U(x^h)=w(x) on the uh positions above U
+and on at least r further positions above b.
+
+Let B(X) be monic with h-1 distinct roots above 1. In the list case use
+B(x)w(x) and the degree-below-k polynomials B(X)P_U(X^h). They remain
+distinct, and all acquire h-1 additional agreements at the roots of B.
+
+In the MCA case, select alpha outside E separating the J polynomials.
+Each difference excludes at most m points, as in Koala-counterexample.pdf. Use
+
+     f(x) = B(x)w(x)/(x^h-alpha),      g(x) = -B(x)/(x^h-alpha).
+
+At gamma_U=P_U(alpha) use the candidate B(X)Q_U(X^h), where Q_U is
+the quotient of P_U(Y)-gamma_U by Y-alpha. It has the required degree
+and agreements. A fit R to g would give a nonzero polynomial
+(X^h-alpha)R+B of degree at most k+h-1 with a roots, impossible. QED.
+
+2. A numerical application to Goldilocks
+
+Take p=2^64-2^32+1, q=p^3, n a power of 2 up to 2^32, k=n/2, and s=128,
+so m=64. At target 2^(-128) the integer budget is 18,446,744,060,824,649,733.
+
+                    u       t             J
+ list              65     7687    18,447,548,193,055,621,712
+ MCA               66     8317    18,447,366,387,210,717,726
+
+The following are unsafe agreements (larger is stronger). Parentheses
+give gains over using the first fiber alone and leaving the second
+completely unused.
+
+ n             list                    MCA
+ 2^20          540,672 (+1)             548,863 (+0)
+ 2^21        1,081,345 (+2)           1,097,728 (+1)
+ 2^23        4,325,383 (+8)           4,390,918 (+7)
+ 2^32    2,214,596,876 (+4365)    2,248,150,977 (+4034)
+
+At n=2^20 the list example reaches agreement exactly 1/2 + 1/64
+as a fraction, despite the closed-ball convention.
+
+3. Scope of the comparison
+
+Consider all dyadic quotient sizes S dividing n, with M=S/2 integral,
+in the following fixed recipe. Take v whole fibers, use at most n/S-1
+fixed extra points, and certify the class by the pigeonhole mean with
+one prescribed product and v-M-1 other coefficients for lists, or v-M-2
+for MCA. When the indicated number of other coefficients is negative,
+even the total number of v-subsets is an upper bound for what that
+recipe can certify. We allow all S labels in the numerator for the
+purpose of upper bounding the count certified by this recipe.
+
+For S≤64, binomial(S,v)≤binomial(64,32) < budget. For S≥128, exceeding
+the unaugmented agreement 66n/128-1 for lists requires v≥33S/64.
+The number of other coefficients is therefore at least S/64-1.
+For MCA, exceeding 67n/128-1 requires v≥67S/128, giving at least
+3S/128-2 other coefficients. In each case write j for this lower bound.
+We have 0≤j≤3*2^25 and 64j≥S-64. By Bernoulli's inequality
+
+ p^j ≥ 2^(64j) (1-2^(-32))^j ≥ 2^(64j)(1-j/2^32) > 2^(64j-1).
+
+Hence the unrounded certified mean is at most 2^S/(S p^j)
+< 2^65/S ≤ 2^58, too small even after rounding. Thus every strictly
+positive gain in the table is beyond the guaranteed count of this
+full-fiber recipe over all dyadic quotient sizes, not just size 128.
+This does not bound actual maximal fibers or rule out methods using
+other received words, arbitrary subsets of a fiber, or other moduli.
+
+The prescribed-product and common-root construction appears in Al Kindi,
+https://opencryptology.org/2026/2245
+The underlying prefix argument is also used by Chojecki,
+https://opencryptology.org/2026/1463
+The quotient pole transfer appears in erdkocak's proof cited in Koala-counterexample.pdf.
+I have not identified a prior reference for this particular numerical
+second-fiber enhancement. No claim of priority is made.
+
+Run python3 -B check_gold.py. The script checks the integer comparisons
+and includes a small field example of the assignment step.
+
+4. Machine-checked scope
+
+GoldList.lean proves the two ordinary-list endpoint examples for every
+positive interleaving depth, including the group sizes and field order,
+via a slightly different implementation of the counting step. The file
+imports OrbitCount, FieldFibers and InterleavedLists. The checks of
+MCA.Orbit.partial_list, MCA.Orbit.gold20 and MCA.Orbit.gold32 report
+only the standard Lean axioms propext, Classical.choice and Quot.sound.
+
+First omit only 1, obtaining a class of size
+L' = ceil(binomial(127,65)/128) = 90680420711626756043662381605286945.
+Each set in the class omits another 62 out of the remaining 127 labels,
+so some b is omitted by at least 62 L'/127 sets. Split the whole base
+field into N=ceil(p/t) groups of size at most t. One group then retains
+at least 62 L'/(127 N) of those sets by their responses at b. Use t=8192
+at length 2^20 and t=7687 at length 2^32. Both retained counts exceed
+the budget. The main statements prove that the budget is exceeded,
+without claiming an exact list size. The analogous extra-fiber MCA
+bounds above and the comparison to the full-fiber arithmetic are
+paper-and-integer checks only.

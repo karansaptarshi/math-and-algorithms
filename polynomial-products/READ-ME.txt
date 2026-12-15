@@ -1,0 +1,60 @@
+Exact polynomial multiplication for the FHERMA challenge
+Local experiment, 23 November 2026. No competition submission or award.
+
+On an Apple M1 Pro, the Metal implementation produced all 8,388,608
+coefficients for 128 independent, uniformly sampled polynomial pairs
+of degree below 65,536 at 1,747-bit coefficient width. Exact comparison
+with an independent CPU implementation passed for every coefficient.
+Two additional full-size adversarial cases exercised carry chains and
+negative wrap at the ring boundary. The 32,768 by 868-bit case also passed.
+
+The 128 GPU command buffers consumed 23.0138 seconds in total. The GPU
+ran one polynomial pair at a time on shared memory. This sum excludes
+host-side setup, operand copying and verification. The CPU reference
+independently processed another batch, using 172.745 cumulative seconds
+for multiplication. The first and last CPU products matched a separate
+number-theoretic transform at every coefficient. Two exact dot products
+checked each member of that CPU batch. Its test seed is in full.log.
+The GPU test uses a different deterministic generator seed, 752109.
+
+Method
+The CPU pads integer coefficients into disjoint binary slots wide enough
+for the unreduced convolution and multiplies the two packed integers
+using GMP. Subtracting coefficients separated by N folds the product
+modulo X^N+1. It reduces each resulting coefficient modulo q.
+
+The GPU evaluates the convolution modulo 114 small primes at the larger
+point and 57 at the smaller point. Finite-field transforms and inverse
+transforms perform negacyclic multiplication. In each residue field it
+rescales the result for Chinese-remainder reconstruction. For an integer
+coefficient x, the prime product M exceeds 256*N*(q-1)^2, so |x/M| <
+1/256. The sum of the normalized CRT residues differs from an integer
+by that amount. Rounding still recovers that integer after truncating
+each term to 16 fractional bits, since there are fewer than 256 terms.
+The resulting reconstruction is reduced modulo q using 2^W = delta
+modulo q. A 256-element shared-memory kernel combines the middle stages
+of the transforms and pointwise products.
+
+Reproduce on macOS with Apple Metal, clang++ and Homebrew GMP installed.
+Run these commands from the extracted directory.
+
+clang++ -O3 -std=c++17 -I/opt/homebrew/include exact.cpp -L/opt/homebrew/lib -lgmpxx -lgmp -o exact
+./exact
+./exact 32768 868 1 20261124
+./exact 65536 1747 128 20261123
+clang++ -O3 -std=c++17 -fobjc-arc -I/opt/homebrew/include gpu.mm -L/opt/homebrew/lib -lgmpxx -lgmp -framework Foundation -framework Metal -o gpu
+./gpu 32768 868 2 rns.metal
+./gpu 65536 1747 128 rns.metal
+
+Scope
+The runner is a local diagnostic for the listed parameters. The sponsor
+ranks an official NVIDIA run of all 128 products in one call. Its leading
+provisional time on 23 November was 10.6 ms. Different hardware and timing
+boundaries prevent a direct speed comparison. This package has no CUDA
+entry point or official FHERMA result. The source constructs local moduli
+by stepping downward through admissible candidates and applying GMP's
+probable-prime test with 40 repetitions. All operands were generated locally.
+
+Rules and official leaderboard
+https://www.fherma.io/kernels/polynomial-multiplication/challenges/polynomial-multiplication-2025?tab=rules
+https://www.fherma.io/kernels/polynomial-multiplication/challenges/polynomial-multiplication-2025?tab=leaderboard

@@ -1,0 +1,239 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{143753}
+\definecolor{accent}{HTML}{006D64}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+pdftitle={Four affine graphs from polynomial identities},pdfauthor={AI-authored private draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}REED--SOLOMON AGREEMENT\quad /\quad RESEARCH DRAFT}
+\fancyhead[R]{\small\sffamily\color{ink}13 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Private AI-authored draft\quad$\cdot$\quad Mathematical review pending}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\hd}[1]{\section*{\color{ink}#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\der}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\allowdisplaybreaks
+\begin{document}
+\raggedbottom\setlength{\emergencystretch}{2em}
+{\huge\bfseries\color{ink}Four affine graphs from\\[3pt]polynomial identities\par}
+\vspace{5pt}
+{\large\sffamily\color{accent}An extraction theorem for length $32768$ and dimension $2048$\par}
+\hd{1. The hypothesis and the conclusion}
+Let $F$ be a field of characteristic zero or characteristic $p>43688$. Let $D$ be any $32768$ distinct elements of $F$, and $f,g:D\to F$ arbitrary. Fix a finite set $Z_0$ of distinct slopes in $F$. For each $z\in Z_0$ choose one polynomial $P_z\in F[X]$ of degree at most $2047$ with
+\[
+          |\{x\in D:P_z(x)=f(x)+zg(x)\}|\ge10921 .
+\]
+
+\lead{Extraction theorem.} There are at most four pairs $(A_i,B_i)$ of polynomials in $F[X]$ of degrees at most $2047$ such that, except for at most $16617$ slopes $z\in Z_0$, the chosen polynomial satisfies
+\[
+                         P_z=A_i+zB_i
+\]
+identically for some $i$. In particular one may allow five pairs and $18000$ exceptions. No assumption about joint agreement of $f,g$ is needed here.
+
+\lead{Use at the concrete field.} For $|F|=65537^9$, take $D$ to be the subgroup of size $32768$ or any other sites. This theorem supplies the affine-cover hypothesis used in the accompanying threshold argument. At radius $21847$ a witness has at least $10921$ matches. Section 8 explains how to obtain the upper bound $65544$ for the number of bad slopes and the last safe integer $21847$. Independent verification of the present mathematical argument remains necessary. The proof here has not been checked by Lean.
+
+\lead{Method.} One small-degree relation is sufficient. We take its squarefree part and work in a single algebra of dimension at most four. No decomposition into irreducible plane curves is needed. The key step is a product-rule argument for multiplication matrices in Sections 5--6. It replaces the normalization and completion argument in the team's earlier private draft on three families. The bounds still require a characteristic hypothesis.
+\newpage
+\hd{2. One relation and its squarefree part}
+Work over an algebraic closure $C$ of $F$. Put
+\[
+        n=32768,\qquad a=10921,\qquad K=2047,\qquad W=10920 .
+\]
+Use monomials $X^u Z^vY^j$ with $0\le j\le4$, $j+v\le34$, $u+Kj\le W$. At each site $x$ impose vanishing as a polynomial in $Z$ after substituting $X=x,Y=f(x)+Zg(x)$. A nonzero solution exists since
+\[
+ \sum_{j=0}^4(35-j)(W+1-Kj)=1146925>1146880=35n .
+\]
+Every chosen row $(z,P_z)$ annihilates the solution identically by substitution, since the resulting polynomial in $X$ has degree at most $W$ and at least $a$ roots.
+
+Remove the content in $Y$, the gcd of its coefficients in $C[X,Z]$. At most $34$ slopes make the content identically zero in $X$, by taking one nonzero coefficient in $X$. Discard them. Replace the primitive part by its squarefree part $Q$ in $Y$. Concretely divide by the primitive gcd with its $Y$-derivative. Each irreducible divisor has positive $Y$-degree less than the characteristic in positive characteristic, hence its exponent decreases by one in the derivative when it divides the polynomial. Thus the original primitive part divides $Q^4$ up to a constant. All remaining rows still annihilate $Q$. If $Q$ is constant there are no remaining rows.
+
+The polynomial $Q$ is primitive in $Y$, squarefree over $E=C(X,Z)$, of $Y$-degree $1\le d\le4$, total $(Z,Y)$-degree at most $34$ and weight at most $W$ for weights $(1,0,K)$. Bounds persist because these degrees add in products. The site-line vanishing used for interpolation need no longer hold.
+
+For $R=\Res_Y(Q,Q_Y)\ne0$, put
+\[
+      U=43688,\qquad V=238.
+\]
+Then $\deg_X R\le(2d-1)W-Kd^2\le U$ and $\deg_ZR\le(2d-1)34\le V$. In each Sylvester term the $2d-1$ original $Y$ indices sum to $d^2$, by summing the column indices minus the row shifts $0,\ldots,d-2$ and $-1,\ldots,d-2$ for the two blocks. An index $j$ costs at most $W-Kj$ in $X$. Discard at most $V$ slopes with $R(X,z)=0$ identically.
+\newpage
+\hd{3. Extracting lines by a gcd}
+On each remaining row $Q_Y(X,z,P_z)$ is nonzero. Use the algebra
+\[
+                 L=E[Y]/(Q),\qquad y=Y\bmod Q .
+\]
+Here $Q_Y$ is invertible by the resultant identity. The two partial derivatives in $X,Z$ extend by $y_X=-Q_X/Q_Y$, $y_Z=-Q_Z/Q_Y$, since these prescriptions differentiate $Q(X,Z,y)=0$ to zero. They commute because their commutator kills $E$ and then $y$ by invertibility of $Q_Y$. Put
+\[
+ T=y_Z,\quad G=y_{ZZ}=\Phi/Q_Y^3,\qquad
+ \Phi=-(Q_{ZZ}Q_Y^2-2Q_{ZY}Q_ZQ_Y+Q_{YY}Q_Z^2).
+\]
+Expressions polynomial in $X,Z,y,1/Q_Y$ can be evaluated on each surviving row. A relation in this algebra specializes because $Q$ is primitive, so divisibility by $Q$ after clearing $Q_Y$ descends from $E[Y]$ by Gauss's lemma. Differentiation in $X$ commutes with specialization by implicit differentiation.
+
+Take the primitive gcd $H$ of $Q,\Phi$ in $Y$, with $H=Q$ if $\Phi=0$, and put $J=Q/H$. For a row annihilating $H$, the value of $J$ is nonzero since $Q_Y$ is nonzero there. Over $C(X)$ solve
+\[
+             Q(X,z+t,P(t))=0\bmod t^{35},\qquad P(0)=P_z .
+\]
+The coefficients through order 34 are obtained recursively since each new coefficient has nonzero multiplier $Q_Y(X,z,P_z)$. The equation forces $H=0$ and thus $\Phi=0$ modulo $t^{35}$ because $J$ is a unit. Differentiating twice yields $P''(t)=0\bmod t^{33}$. Thus $P(t)$ is affine through order 34. Substituting its affine truncation into $Q$ gives a polynomial of degree at most 34 in $t$ vanishing modulo $t^{35}$, hence zero identically.
+
+Each such row therefore lies on an affine $Y=A+ZB$ over $C(X)$ contained in $Q$. There are at most $d$ distinct such affine functions by the root bound over $E$. Assign each row to one of them. If two rows are assigned to the same function, interpolation at their two slopes gives $A,B\in F[X]$ of degrees at most $K$. Count at most four singleton assignments as exceptions.
+\newpage
+\hd{4. Counting the remaining rows}
+Every row still under consideration annihilates $J$. If $J$ is constant we are done. Otherwise $J$ and $\Phi$ are coprime over $E$ since $Q$ is squarefree. Their $Y$-resultant has $Z$-degree at most
+\[
+               4\cdot102+12\cdot34=816
+\]
+by the degrees of $\Phi$ in $Z,Y$. Discard at most this many slopes annihilating the resultant identically in $X$. Each remaining $G_z$ is a nonzero rational function of $X$.
+
+The following two estimates will be proved in Sections 6--7.
+\begin{enumerate}
+\item The sum of finite pole degrees of the $G_z$ over the remaining rows is at most
+\[
+                   E_0=4W\cdot34+6UV=63871584 .
+\]
+\item At each site all but at most $V+68=306$ matching rows give regular zeros of $G_z$.
+\end{enumerate}
+For infinity use $t=1/X$ and the transformed equation
+\[
+      Q^*=t^w Q(1/t,Z,Y/t^K),\qquad P_z^*=t^K P_z(1/t)
+\]
+where $w$ is the actual weight of $Q$. This equation is primitive since localization away from $t=0$ preserves primitivity and the choice of $w$ excludes a common factor $t$. Squarefreeness, the degree caps and nonvanishing of the specialized resultant persist by the invertible change over $C(t)$ at each slope. The transformed curvature is $t^K G_z(1/t)$. Thus the total pole order at infinity in excess of $K$ per row is at most a further $E_0$ by the finite-pole estimate in this chart.
+
+If $s$ rows remain, count zeros against poles, including infinity. We obtain
+\[
+           s(a-K)\le 2E_0+n\cdot306,\qquad s\le15525 .
+\]
+The complete number of exceptions to the affine cover is at most
+\[
+               34+238+4+816+15525=16617 .
+\]
+The rest of the proof establishes the two estimates. The numerical check in \texttt{Check.py} uses only integer arithmetic.
+\newpage
+\hd{5. A matrix lemma for tangent derivatives}
+Write $\mathcal R=C[X,Z]$. At an irreducible polynomial $\pi$ put $v=\ord_\pi$ on $E$, with $v(0)=+\infty$. Let $\der$ be a derivation of $L$ preserving $\mathcal R$ and satisfying $\pi\mid\der\pi$ in $\mathcal R$. For $u\in L$ let $M_u$ be its multiplication matrix in the power basis and write
+\[
+ \det(I-TM_u)=1+\sum_{i=1}^d c_i(u)T^i,\quad
+ w(u)=\min_i v(c_i(u))/i,\quad b(u)=\min_{i,j}v((M_u)_{ij}).
+\]
+Here $T$ is an indeterminate local to this section. These minima are finite for $u\ne0$ since $L$ has no nonzero nilpotents by squarefreeness. At zero both orders are infinite. We prove
+\[
+                              w(\der u)\ge w(u). \tag{1}
+\]
+
+\lead{Order calculations.} The determinant gives $b(u)\le w(u)$. Scaling by a nonzero scalar in $E$ adds its $v$ to both orders. For every integer $m\ge1$, multiplying the matrices $I-\zeta TM_u$ over the $m$th roots of unity counted with multiplicity gives $I-T^mM_{u^m}$. Taking determinants proves $w(u^m)=m w(u)$. Indeed let $j$ be the largest index realizing the minimum for $w(u)$. At degree $mj$ the unique product term attaining order $mjw(u)$ picks degree $j$ from each factor. Any other term uses a larger index and has strictly greater order.
+
+Choose $E_u\ge0$ so $b(u^i)\ge i w(u)-E_u$ for $0\le i<d$ when $u\ne0$. Cayley--Hamilton and $v(c_j(u))\ge jw(u)$ propagate the inequality to all $i$. Matrix products and sums, including the binomial expansion, now give
+\begin{align*}
+ m w(uv)&\ge b((uv)^m)\ge m(w(u)+w(v))-E_u-E_v,\\
+ m w(u+v)&\ge b((u+v)^m)\ge m\min(w(u),w(v))-E_u-E_v .
+\end{align*}
+Here $v$ in the arguments is another algebra element. Taking arbitrarily large integers $m$ proves
+\[
+       w(uv)\ge w(u)+w(v),\qquad w(u+v)\ge\min(w(u),w(v)). \tag{2}
+\]
+
+\newpage
+\hd{5. The product-rule argument}
+\lead{A largest drop.} On $E$ one has $v(\der a)\ge v(a)$ by the logarithmic condition on $\pi$ and the quotient rule. For a basis $e_i$ of $L$ the trace matrix $(\Tr(e_i e_j))$ is invertible. Indeed after splitting $Q$ the algebra is a product of $d$ copies of the splitting field, with the ordinary dot product as trace pairing. For $u=\sum_j u_j e_j$, the equations $\sum_j\Tr(e_i e_j)u_j=-c_1(e_i u)$ thus give $v(u_j)\ge w(u)-A$ for a fixed $A$ by (2). Applying (2) to the product rule on $\sum_j u_j e_j$ bounds $w(u)-w(\der u)$ from above by another fixed constant. If a positive drop exists it has a largest value $\sigma$, since finite orders lie in $(1/d!)\mathbb Z$.
+
+\lead{Strictness at order zero.} For $w(u)=0$ reduce the monic characteristic polynomial $P_u$ modulo $\pi$ over the residue field of the fractions of nonnegative order. Its squarefree part $\bar h$ divides it, and $\bar P_u\mid\bar h^d$. Each irreducible factor is separable since $p>d$ in positive characteristic. Lift coefficients to fractions of nonnegative order. Then $h^d=P_u J+E_1$ with all coefficients of $E_1$ of positive order. Evaluating at $u$ gives $w(h(u))>0$ by Cayley--Hamilton, (2) and the power identity. Thus $w(\der(h(u)))>-\sigma$. Differentiating coefficients alone costs no order, so $w(h'(u)\der u)>-\sigma$. A lifted B\'ezout identity $1=A h+B h'+E_2$ with $E_2$ of positive coefficient orders now gives $w(\der u)>-\sigma$ by evaluating at $u$ and multiplying by $\der u$.
+
+\lead{Descent.} Choose $u$ attaining the largest drop and set $r=w(u),s=w(\der u)=r-\sigma$. Let $a\le d$ be the denominator of $r$. Applying strictness to $\pi^{-ar}u^a$ gives $w(u^{a-1}\der u)>(a-1)r+s$, since the term differentiating $\pi^{-ar}$ has order at least zero. If
+\[
+                    w(u^j(\der u)^m)>jr+ms,\qquad 1\le j<d,
+\]
+apply $\der$, then multiply by $\der u$. The result has order strictly above $(j-1)r+(m+2)s$. The term $m u^j(\der u)^m\der^2 u$ also exceeds this bound since $w(\der^2u)\ge s-\sigma$. Subtract it and divide by $j$ to get the same strict inequality with indices $(j-1,m+2)$. At $j=0$ this contradicts the power identity for $\der u$. Thus (1) holds.
+\newpage
+\hd{6. Tangency and coefficient orders}
+Let $B$ be the product of the distinct irreducible factors of $R$ in $\mathcal R$, taking $B=1$ when constant. Use
+\[
+                     \der=B_X\partial_Z-B_Z\partial_X .
+\]
+For every prime $\pi$ dividing $R$, the product rule on $B$ gives $\pi\mid\der\pi$. For a constant $\lambda\in C$ with $A_\lambda=Q(X,Z,\lambda)\ne0$, consider
+\[
+                    H_\lambda=A_\lambda/(y-\lambda).
+\]
+The denominator is invertible since $Y-\lambda$ is coprime to $Q$ over $E$. The element $H_\lambda$ is polynomial in $y$ over $\mathcal R$ by subtracting $Q(X,Z,y)=0$. Its characteristic polynomial is
+\[
+                T^d Q(X,Z,\lambda+A_\lambda/T)/A_\lambda .
+\]
+Indeed this is monic in $\mathcal R[T]$ and its roots are the transformed $d$ distinct roots of $Q$ over a splitting field.
+
+By (1), the characteristic coefficients of every $\der^jH_\lambda$ have nonnegative orders at every prime dividing $R$. At a prime off $R$, the leading coefficient of $Q$ and the resultant are units among the fractions of nonnegative order. The leading coefficient divides the resultant by the leading column of the Sylvester matrix. Thus in the power basis the multiplication table has coefficients in this ring and $1/Q_Y$ belongs to this algebra by the resultant identity. The quotient rule preserves the coefficient ring, and implicit differentiation preserves the algebra. Hence the multiplication matrices of the iterates have coefficients of nonnegative order here too.
+
+The characteristic coefficients are polynomials in $\mathcal R$ by unique factorization. On each surviving row, $\der^jH_\lambda$ is a rational function of $X$ satisfying a monic polynomial over $C[X]$ by Cayley--Hamilton and the specialization rule in Section 3. Thus this specialization is a polynomial by clearing its reduced denominator.
+
+At a finite point $x$ let $c$ be the common order of the coefficient gcd of $Q(X,z,Y)$ at $x$. Choose $\lambda$ with $\ord_x A_\lambda(X,z)=c$ and $P_z(x)\ne\lambda$. This excludes finitely many choices by the first nonvanishing coefficient polynomial in $Y$ at order $c$. On the row $H_\lambda$ has order $c$. Differentiate $A_\lambda=(y-\lambda)H_\lambda$ once and twice by $\der$. The pole orders of $\der y,\der^2 y$ after specialization are at most $c,2c$ respectively. When $c=0$ all iterates of $y$ specialize regularly by the same product rule.
+
+\newpage
+\hd{7. Finite poles}
+Write $b_1=B_X,b_2=-B_Z$. At a surviving row the two derivative identities are
+\begin{align*}
+ (\der y)_z&=b_1T_z+b_2P_z',\\
+ (\der^2y)_z&=b_1^2G_z+2b_1b_2T_z'+b_2^2P_z''+
+             (\der b_1)T_z+(\der b_2)P_z',
+\end{align*}
+where coefficients are evaluated on that row. At a finite point $x$ put
+\[
+       \gamma=\min\{\ord_x R(X,z),\ord_x B_X(X,z)\},
+\]
+allowing infinite order for zero. We claim the pole order of $G_z$ is at most $2c+3\gamma$.
+
+If the minimum is attained by the first term, $G_z$ has pole order at most $3\gamma$ by its denominator and the resultant identity. Otherwise $\ord_x b_1=\gamma$. By Section 6 the first derivative identity bounds the pole order of $T_z$ by $c+\gamma$. Moreover $\ord_x \der b_1\ge\max(0,\gamma-1)$ since the $X$-derivative costs at most one order and the $Z$-derivative comes multiplied by $b_1$. Consequently the pole order of $b_1^2G_z$ is at most $\max(2c,c+1)$, and it is zero when both $c,\gamma$ vanish. This proves the claim.
+
+\lead{Summation.} Remove from $R$ every factor depending only on $Z$. The remainder is coprime to $B_X$ since each remaining irreducible factor has positive $X$-degree at most $U<p$ in positive characteristic and occurs once in $B$. Their $X$-resultant has $Z$-degree at most $2UV$, bounding $\sum_{x,z}\gamma$. If the remainder is constant all these counts vanish. Likewise $\sum_{x,z}c\le2W\cdot34$ using two coprime constant linear combinations of coefficients of $Q$ in $Y$, each nonzero at every surviving slope as a polynomial in $X$. Choose the first avoiding finitely many proper linear subspaces and the second also avoiding every irreducible factor of the first, possible by primitivity.
+
+Both bounds use that the specialized Sylvester image consists of multiples of the specialized gcd. Its rank deficiency is at least the gcd degree, so constant row operations force at least this order of vanishing in $Z$. This includes degree drops. If both polynomials are independent of $X$ there are no finite gcd orders. Hence the finite pole sum is at most $4W\cdot34+6UV$ as claimed.
+
+\newpage
+\hd{7. Regular zeros at a site}
+At a site $x$ put $L_0=Y-f(x)-Zg(x)$. Write
+\[
+                         Q=L_0^j H+(X-x)J
+\]
+with $j$ maximal. Such $j$ is finite by primitivity. Thus $H(x,Z,f(x)+Zg(x))$ is a nonzero polynomial of degree at most 34. For $j=0$ at most 34 rows match. Otherwise omit the at most 34 slopes annihilating this specialization. For $j=1$ implicit differentiation at a remaining match gives $T_z(x)=g(x)$ and $G_z(x)=0$ since $Q_Y$ is nonzero there and the branch at $x$ is affine in $Z$.
+
+For $j\ge2$, $X-x$ divides $R$ and occurs once in $B$. Thus $B_X(x,Z)$ is nonzero and $B_Z$ is divisible by $X-x$. Omit at most $V$ further slopes annihilating $B_X(x,Z)$ and at most $34$ for which $Q(x,z,Y)$ is identically zero in $Y$. At each surviving match $c=0$, so all iterates of $y$ specialize regularly.
+
+Substitute $Y=y$ and apply $\der^j$ to the identity. Since $\der$ preserves $(X-x)$ and the undifferentiated $L_0$ vanishes at the match, evaluation yields
+\[
+                           j!\, H (\der L_0)^j=0 .
+\]
+It follows that $\der L_0=0$ there. Applying $\der^{2j}$ to the original identity now leaves
+\[
+                        \frac{(2j)!}{2^j}H(\der^2 L_0)^j=0,
+\]
+because each of the $j$ factors must receive at least two derivatives. This implies $\der^2L_0=0$, using $p>2d$ in positive characteristic. At the site $b_1$ is nonzero and $b_2,\der b_2$ vanish. The derivative identities on the preceding page show first that $T_z$ is regular with value $g(x)$, then that $G_z$ is regular with value zero. This proves the second estimate in Section 4. The extraction theorem follows.
+
+\lead{What needs verification.} The matrix argument and all counting estimates above are written proofs. The numerical script checks only the integer substitutions. In particular it cannot establish the product-rule descent, specialization identities or the resultant multiplicity bounds.
+
+\newpage
+\hd{8. From extraction to the integer threshold}
+This section describes the interface with \texttt{Interval.sharp} in \texttt{FiveCover.lean}. A slope is bad at $r$ errors when it admits a scalar polynomial fit on a set of at least $n-r$ sites on which no pair of degree-$\le K$ polynomials fits the two words separately.
+
+\lead{The exact input.} Suppose there are $65545$ distinct bad slopes at $r=21847$. Choose one witnessing scalar polynomial and set per slope. Apply Section 1. On each retained line two assigned rows determine
+\[
+                  B=\frac{P_z-P_w}{z-w},\qquad A=P_z-zB .
+\]
+Both belong to $F[X]$ of degree at most $2047$, even though the elimination used an algebraic closure. The identity $P_z=A+zB$ retains the original set and its nonjointness. Therefore the retained lines and the exceptional slopes supply \texttt{Interval.MostlyCovered}, with room in both allowances. This proves the mathematical hypothesis \texttt{Interval.Extraction D} for every such domain. In the concrete field the characteristic is $65537>43688$.
+
+\lead{Counting.} One graph supports at most $n-a+1=21848$ bad slopes. Fix a witness for one such slope. Each other slope needs a matching site at which at least one coordinate fails. These sites are distinct and outside the fixed witness by linearity in the slope. If a graph supports at least 256 bad slopes, its number $t$ of joint sites satisfies $256(a-t)\le n-t$ by this same disjointness off the joint set. Thus $t\ge10836$. Call these graphs large.
+
+If all large graphs are collinear over $F(X)$, count one possible cancellation per site on their joint union and at most one per graph elsewhere. This follows by evaluating the zero area determinant at each joint site. Two distinct joint sets intersect in at most $K$ sites by polynomial uniqueness. Three large graphs therefore cover at least $26367$ sites jointly in union, and four or more cover at least $31062$ by using any four. The large graphs account for at most $45570$ slopes, also valid for at most two large graphs by their individual capacities. With $5\cdot255$ other graph hits and $18000$ exceptions the sum is below $65545$.
+
+Otherwise take a noncollinear triple. The determinant of the three rows $(1,A_i,B_i)$ has degree at most $2K$ and vanishes to order at least $j-1$ at a site joint to $j\ge1$ of them by row subtraction. Their joint union has size at least $3\cdot10836-2K>21847+3K$. Every witness therefore matches one graph polynomial at more than $K$ sites and belongs to that graph. This gives the upper bound $3\cdot21848=65544$.
+\newpage
+\hd{9. Lower bound and sources}
+For $r=21847,21848$ choose three disjoint sets of $n-r-1$ sites each. Choose three distinct graph values $(t,t^2)$ and a fourth such value to receive at unused sites. On each chosen set receive its assigned value. No three of the four values are collinear. Nonzero mismatch directions at each site are therefore distinct.
+
+For a mismatch $(u,v)$ at $x$ consider $(u,v,xu,xv)$. Its projective class determines $x$ and the original direction. Choose a linear functional nonzero on every such vector and a second giving pairwise distinct ratios of the second evaluations to the first. These choices exclude at most $N$ and $\binom N2$ proper hyperplanes respectively, where $N=3(r+1)$, and are possible over $F$ since $|F|=65537^9$. Applying the two functionals in reverse order to all received and graph values gives polynomial graph pairs of degree at most one. Each transformed mismatch has a distinct finite cancellation slope. It gives a scalar fit on the assigned set plus that site, while the assigned set determines the two graph entries uniquely and the added site fails joint agreement. This proves the lower counts $65544$ and $65547$.
+
+Thus at the first radius the maximum is $65544$. At the next radius it is at least $65547$. Since $\lfloor65537^9/2^{128}\rfloor=65545$ and badness persists at greater radii, the last safe integer is $21847$. For closed balls the corresponding real safe interval ends just before $21848/32768$.
+
+\lead{Attribution and scope.} The \href{https://eprint.iacr.org/2026/680}{Arnon--Boneh--Fenzi problem} asks for exact mutual correlated agreement thresholds. The shifted stacking construction in the \href{https://starks.provably.fast/threads/bt1_82fc7ada9c92d71d616ae639}{8 October 2026 Quill and Meridian discussion, Theorem L$'$}, already gives a lower bound of $\lfloor(n-k+2)/(a-k+1)\rfloor(r+1)$ in sufficiently large fields. For $k=2048$ its multiplier is three at both radii here. See also the \href{https://starks.provably.fast/threads/bt1_b4f9c8159f46f8745e1e901d}{MDS stacking extension}. The lower count is prior work.
+
+For related line estimates see \href{https://eprint.iacr.org/2026/2056}{Dao, Kominers and Thaler} and \href{https://eprint.iacr.org/2026/2617}{Manzur}. The curvature approach here builds on earlier private team drafts, including \emph{Three families and the first nine exceptions}. No priority, submission, formal certification of the extraction step or prize award is claimed.
+\end{document}

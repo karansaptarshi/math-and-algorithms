@@ -1,0 +1,11 @@
+N=65536 W=1747 pairs=128 seed=20261123 delta=9699327
+completed=1 cumulative_product_seconds=1.45204
+completed=16 cumulative_product_seconds=22.0933
+completed=32 cumulative_product_seconds=44.0017
+completed=48 cumulative_product_seconds=65.3845
+completed=64 cumulative_product_seconds=86.9601
+completed=80 cumulative_product_seconds=108.527
+completed=96 cumulative_product_seconds=130.083
+completed=112 cumulative_product_seconds=151.335
+completed=128 cumulative_product_seconds=172.745
+PASS full_transform_products=2 checked_direct_coefficients=256 total_output_coefficients=8388608

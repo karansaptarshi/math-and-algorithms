@@ -1,0 +1,6 @@
+entry.c sigmoid matched 4,096 blocks (4,294,967,296 inputs)
+entry.c tanh matched 4,096 blocks (4,294,967,296 inputs)
+entry.c exp matched 4,096 blocks (4,294,967,296 inputs)
+compact/entry.c sigmoid matched 4,096 blocks (4,294,967,296 inputs)
+compact/entry.c tanh matched 4,096 blocks (4,294,967,296 inputs)
+compact/entry.c exp matched 4,096 blocks (4,294,967,296 inputs)

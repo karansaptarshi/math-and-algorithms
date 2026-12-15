@@ -1,0 +1,133 @@
+{
+  "source_sha256": "6ded69fd11c6725a1dc3c0dd7a8ee1c5969d8f19f64ef16160497cbeb236c934",
+  "seed": 32452843,
+  "target": "thumbv6m",
+  "score": 334.3502885764347,
+  "parts": {
+    "functions": {
+      "sigmoid": {
+        "geo_mean_instr": 224.62767063496017,
+        "tail_factor": 1.0
+      },
+      "tanh": {
+        "geo_mean_instr": 195.02671233240474,
+        "tail_factor": 1.0
+      },
+      "exp": {
+        "geo_mean_instr": 349.6565753418182,
+        "tail_factor": 1.0
+      }
+    },
+    "size_factor": 1.3462798677919368,
+    "bytes": 53246
+  },
+  "measurement": {
+    "target": "thumbv6m",
+    "functions": {
+      "sigmoid": {
+        "typical": {
+          "n": 2000,
+          "mean": 268.874,
+          "median": 137,
+          "p999": 632,
+          "max": 632
+        },
+        "wide": {
+          "n": 1000,
+          "mean": 195.475,
+          "median": 72,
+          "p999": 630,
+          "max": 630
+        },
+        "hard": {
+          "n": 300,
+          "mean": 244.44333333333333,
+          "median": 72,
+          "p999": 764,
+          "max": 764
+        },
+        "uniform": {
+          "n": 1000,
+          "mean": 60.44,
+          "median": 41,
+          "p999": 630,
+          "max": 630
+        }
+      },
+      "tanh": {
+        "typical": {
+          "n": 2000,
+          "mean": 210.465,
+          "median": 134,
+          "p999": 638,
+          "max": 652
+        },
+        "wide": {
+          "n": 1000,
+          "mean": 157.499,
+          "median": 30,
+          "p999": 597,
+          "max": 597
+        },
+        "hard": {
+          "n": 300,
+          "mean": 487.72,
+          "median": 486,
+          "p999": 652,
+          "max": 652
+        },
+        "uniform": {
+          "n": 1000,
+          "mean": 48.629,
+          "median": 30,
+          "p999": 585,
+          "max": 596
+        }
+      },
+      "exp": {
+        "typical": {
+          "n": 2000,
+          "mean": 404.4225,
+          "median": 524,
+          "p999": 746,
+          "max": 746
+        },
+        "wide": {
+          "n": 1000,
+          "mean": 301.321,
+          "median": 134,
+          "p999": 798,
+          "max": 798
+        },
+        "hard": {
+          "n": 300,
+          "mean": 486.1566666666667,
+          "median": 525,
+          "p999": 828,
+          "max": 828
+        },
+        "uniform": {
+          "n": 1000,
+          "mean": 89.108,
+          "median": 56,
+          "p999": 746,
+          "max": 746
+        }
+      }
+    },
+    "wrong": [],
+    "sample": {
+      "words": 98304,
+      "mismatches": 0,
+      "examples": []
+    },
+    "stack": 240
+  },
+  "elapsed_seconds": 1.174929582994082,
+  "fresh_hard_pool_counts": {
+    "sigmoid": 569,
+    "tanh": 195,
+    "exp": 449
+  },
+  "qualification_gate": "separate policy.json or qualification log required"
+}

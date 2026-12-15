@@ -1,0 +1,13 @@
+{
+  "public_metric_version": 20,
+  "original_portfolio_score": 24.43040390071449,
+  "new_score": 23.888862105185797,
+  "verified_submitted_puzzles": 456,
+  "grid_defaults": 544,
+  "unit_squares": 245440,
+  "rejected_puzzles": [],
+  "original_layouts_improved": 381,
+  "reference_score": 22.256985732164296,
+  "improved_public_reference": 0,
+  "independently_matched_nontrivial_reference": 30
+}

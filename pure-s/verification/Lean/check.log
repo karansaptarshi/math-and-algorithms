@@ -1,0 +1,79 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Garden
+'Pure.all_words' depends on axioms: [propext, Quot.sound]
+Checking Flat
+Checking NoMarker
+'Pure.safe_words' depends on axioms: [propext, Quot.sound]
+Checking Scan
+'Pure.project' depends on axioms: [propext, Quot.sound]
+'Pure.unique_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Copy
+'Pure.only_once' does not depend on any axioms
+'Pure.relation' depends on axioms: [propext, Quot.sound]
+Checking Fifo
+'Pure.simulation' depends on axioms: [propext, Quot.sound]
+'Pure.unique_output' depends on axioms: [propext, Quot.sound]
+Checking Local
+'Pure.Local.exact_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tape
+'Pure.TM.local_step' depends on axioms: [propext]
+Checking Bridge
+'Pure.TM.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.TM.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking First
+'Pure.TM.first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.later_product' depends on axioms: [propext, Quot.sound]
+Checking Window
+'Pure.window_iff' does not depend on any axioms
+Checking Blocks
+'Pure.Block.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Frames
+'Pure.Lifo.pass_iff' depends on axioms: [propext]
+'Pure.stack_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Linear
+'Pure.channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.TM.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GuardAll
+'Pure.short_safe' depends on axioms: [propext, Quot.sound]
+'Pure.all_safe' depends on axioms: [propext, Quot.sound]
+Checking Counter
+'Pure.counter_iff' depends on axioms: [propext, Quot.sound]
+'Pure.counter_unique' depends on axioms: [propext]
+'Pure.Counter.check_wipe_iff' depends on axioms: [propext, Quot.sound]
+Checking SingleCounter
+'Pure.edge' does not depend on any axioms
+'Pure.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.product_after' depends on axioms: [propext, Quot.sound]
+'Pure.one_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Blind
+'Pure.Blind.generate' depends on axioms: [propext, Quot.sound]
+'Pure.Blind.Walk.unique' does not depend on any axioms
+'Pure.Blind.complete' depends on axioms: [propext, Quot.sound]
+'Pure.Blind.visible' depends on axioms: [propext, Quot.sound]
+'Pure.Blind.inside' depends on axioms: [propext]
+'Pure.Blind.nested' depends on axioms: [propext]
+'Pure.Blind.moment_decode' depends on axioms: [propext, Quot.sound]
+'Pure.Blind.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Prefix
+'Pure.Blind.signal_at' depends on axioms: [propext, Quot.sound]
+'Pure.Blind.prefix_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.Blind.prefix_fifo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.Blind.prefix_tm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Order
+'Pure.Blind.clock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.Blind.unique_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.Blind.record_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.Blind.chronological' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoReads
+'Pure.TwoReads.one_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.TwoReads.many_iff' depends on axioms: [propext]
+'Pure.TwoReads.tracks' depends on axioms: [propext]
+'Pure.TwoReads.two_full' depends on axioms: [propext]
+Checking Cut
+'Pure.TwoReads.amount_iff' depends on axioms: [propext, Quot.sound]
+'Pure.TwoReads.exact_path' depends on axioms: [propext]
+Checking Balance
+'Pure.TwoReads.balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure.TwoReads.hidden_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+All files checked.

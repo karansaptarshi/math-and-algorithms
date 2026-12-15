@@ -1,0 +1,20 @@
+Matched all five package checksum lists.
+Matched coding-theory/counterexamples/check_koala.py
+Matched coding-theory/counterexamples/check_mersenne.py
+Matched coding-theory/counterexamples/check_gold.py
+Matched coding-theory/counterexamples/compare.py
+Matched coding-theory/rate-16/Constants.py
+Matched coding-theory/rate-16/proof/Example.py
+Matched coding-theory/rate-16/proof/Boundary.py
+Matched coding-theory/rate-16/alternatives/check.py
+Matched coding-theory/rate-16/alternatives/four/Check.py
+Matched coding-theory/rate-16/blocks/Verify.py
+Matched coding-theory/rate-16/blocks/Compare.py
+verified 98343 fine windows and {'20/97': 672, '23/140': 973, '17/80': 553}
+Matched hankel/crosscheck.py
+Checked 245,440 squares in 456 layouts, score 23.888862105186
+Matched pure-s/verification/Examples/tests.py
+Matched pure-s/verification/Examples/chronicle.py
+Matched pure-s/verification/Examples/split.py
+Matched pure-s/verification/Examples/test_cut.py
+All selected checks passed.

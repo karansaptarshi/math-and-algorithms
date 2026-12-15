@@ -1,0 +1,428 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.98in,bottom=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{12334B}
+\definecolor{accent}{HTML}{006B62}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={Three counterexamples to finite Reed--Solomon bounds},
+pdfauthor={AI-authored private research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}CODING THEORY\quad /\quad PRIVATE DRAFT}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Three counterexamples to finite Reed--Solomon bounds}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\head}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1\par}}
+\newcommand{\pagehead}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\proofend}{\unskip\nobreak\hfill$\square$}
+\allowdisplaybreaks[1]
+\begin{document}
+\raggedbottom\setlength{\emergencystretch}{1em}
+\linespread{1.09}\selectfont
+
+{\huge\bfseries\color{ink}Three counterexamples to proposed\\[3pt]
+finite Reed--Solomon bounds\par}
+\vspace{5pt}
+{\sffamily\color{accent}The KoalaBear and Mersenne--31 cases of Conjecture 5.1\par}
+
+\head{1. Results}
+Fix $n=2^{21}=2\,097\,152$ and $k=2^{20}$. For an $n$-point domain $D$
+in a finite field $F$, consider the code obtained by evaluating all
+polynomials of degree $<k$ on $D$. We use these two counts from [1].
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item $B_{\rm MCA}(a)$ maximizes, over pairs of words $f,g:D\to F$, the
+number of distinct $z\in F$ for which $f+zg$ agrees with a codeword
+on some $S\subseteq D$ of size at least $a$, while no pair of codewords
+explains $f,g$ separately on the same $S$.
+\item $B_{\rm list}(a)$ maximizes, over words $w:D\to F$, the number
+of distinct codewords agreeing with $w$ on at least $a$ positions.
+\end{itemize}
+
+\lead{Theorem 1.} Both bounds in (5.3) and the second bound in (5.4)
+of [1, Conjecture 5.1] fail. The table displays each conjectured
+agreement $a_*$, a larger agreement $a$ and a lower bound at $a$.
+In each row $B(a_*)\ge B(a)$ by inclusion of the same witnesses.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Quantity & $a_*$ & $a$ & Lower bound at $a$\\\hline
+KoalaBear MCA & $1\,116\,048$ & $1\,118\,207$ & $4\,009\,245\,024\,241\,067\,461$\\
+Mersenne--31 MCA & $1\,116\,024$ & $1\,116\,160$ & $51\,079\,032$\\
+Mersenne--31 list & $1\,116\,023$ & $1\,116\,159$ & $27\,185\,618$\\\hline
+\end{tabular}
+\end{center}
+The proposed caps are $274\,980\,728\,111\,395\,087$ in the first row
+and $16\,777\,215$ in the other two. The first row uses the KoalaBear
+sextic and target $2^{-128}$. The other rows use the Mersenne--31
+quartic and the paper's auxiliary target $2^{-100}$. In particular, the
+KoalaBear target fails at every closed-ball radius at least
+$978\,945/2\,097\,152$.
+
+\head{Scope and attribution}
+The KoalaBear contradiction follows from a public construction [2].
+For Mersenne--31 we restrict two evaluations on a folded circle domain.
+Those two comparisons concern an auxiliary domain outside the smooth
+subgroup setting of [5].
+The proof is existential and has been formalized in Lean. It leaves the
+first list inequality in (5.4) and all three exact first safe agreements
+undetermined. The Proximity Prize asks for the full threshold [5].
+
+{\small\itshape AI-authored private draft for independent mathematical review.\par}
+\newpage
+\pagehead{2. A lower bound on multiplicative subgroups}
+\lead{Lemma 2.} Let $K\subseteq F$ be finite fields of orders $p$ and
+$q$, respectively. Suppose $s\mid(p-1)$, $n=sh\mid(q-1)$, $s,h\ge1$,
+$1\le m$ and $m+2\le u\le s-1$. Let $k=mh$ and $D=\mu_n\subseteq F$.
+For any positive integer $L$ satisfying
+\begin{equation}
+ (L-1)\,s\,p^{u-m-2}<\binom{s-1}{u},\qquad s+mL^2<q, \tag{1}
+\end{equation}
+at least $L$ slopes are bad for a single pair at agreement $(u+1)h-1$.
+
+\lead{Proof.} Put $E=\mu_s\subseteq K$. The map $x\mapsto x^h$ sends
+$D$ into $E$, since $(x^h)^s=1$. Each fiber has at most $h$ elements by
+the root bound. Since $|D|=sh$ and $|E|=s$, all fibers have size $h$.
+
+\head{Prescribe a small set of coefficients}
+For each $u$-subset $U$ of $E\setminus\{1\}$, form the monic polynomial
+\[
+ V_U(Y)=\prod_{y\in U}(Y-y)\in K[Y].
+\]
+Group the subsets by the coefficients of $Y^{m+2},\ldots,Y^{u-1}$ and
+by $\prod_{y\in U}y$. There are at most $p^{u-m-2}s$ groups because
+the product lies in $E$. By (1), one group contains at least $L$ sets.
+Keep exactly $L$ of them, choose one $U_0$, and put $C=V_{U_0}$. Then
+\[
+ P_U(Y)=\frac{C(Y)-V_U(Y)}{Y},\qquad W(y)=\frac{C(y)}{y}\quad(y\in E).
+\]
+The products fix the constant coefficients, so the division is exact.
+Monicity and the prescribed upper coefficients give $\deg P_U\le m$.
+All $P_U$ are distinct since $V_U$ recovers its set of roots. Also
+$P_U(y)=W(y)$ for $y\in U$.
+
+\head{Separate the slopes in the larger field}
+The nonzero difference of two distinct $P_U$ has at most $m$ roots.
+The union of these collision sets and $E$ has size at most
+$s+mL(L-1)<q$. Choose a single $\alpha\in F$ outside this union. Then
+\[
+ z_U=P_U(\alpha),\qquad
+ Q_U(Y)=\frac{P_U(Y)-z_U}{Y-\alpha}
+\]
+give $L$ distinct slopes and polynomials of degree $<m$. This step is
+why counting subsets gives a valid lower bound on the slope count.
+
+\newpage
+\pagehead{Lifting the quotient witnesses}
+Choose $h-1$ members of the fiber over $1$. Let $B(X)$ be the product of
+$X-x$ over those members, with empty product $1$. Define on $D$
+\[
+ f(x)=\frac{B(x)W(x^h)}{x^h-\alpha},\qquad
+ g(x)=\frac{-B(x)}{x^h-\alpha}.
+\]
+The denominators are nonzero. The same $f,g$ work simultaneously for
+every $U$. At slope $z_U$ the polynomial $B(X)Q_U(X^h)$ has degree at
+most $(h-1)+h(m-1)=k-1$. For $x^h\in U$,
+\[
+ f(x)+z_U g(x)
+ =B(x)\frac{P_U(x^h)-z_U}{x^h-\alpha}
+ =B(x)Q_U(x^h).
+\]
+Both sides vanish on the chosen $h-1$ points. Since $1\notin U$, these
+points are disjoint from the $u$ full fibers and give $uh+h-1$ matches.
+
+If a polynomial $R$ of degree below $k$ agrees with $g$, every agreement
+position is a root of $(X^h-\alpha)R(X)+B(X)$. This polynomial is nonzero
+because $B\ne0$ and $\deg B<h$. Its degree is at most $k+h-1$, strictly
+less than $(u+1)h-1$. Thus $g$ alone cannot fit on any required set,
+which rules out every joint fit. This proves Lemma 2.\proofend
+
+\head{3. KoalaBear over the sextic field}
+Let $p=2^{31}-2^{24}+1=2\,130\,706\,433$, $q=p^6$,
+$K=\mathbb F_p$, $F=\mathbb F_q$, $D=\mu_n$. Take $s=512$, $h=4096$, $m=256$, $u=272$. The integer count is
+\[
+ L=\left\lceil\frac{\binom{511}{272}}{512\,p^{14}}\right\rceil
+   =4\,009\,245\,024\,241\,067\,461 .
+\]
+The divisibilities follow from $p-1=127\cdot 2^{24}$. Also $L<2^{62}$
+gives $512+256L^2<2^{133}<q$. Lemma 2 applies. The witness size is
+$273\cdot4096-1=1\,118\,207$, which exceeds $1\,116\,048$ by $2\,159$.
+Reusing these witnesses at the smaller agreement proves the first row.\proofend
+
+\head{4. Other rates at the same length}
+Each row uses Lemma 2 with $L=\lceil\binom{s-1}{u}/(s p^{u-m-2})\rceil$.
+All three values exceed $\lfloor q/2^{128}\rfloor$. Each row gives an
+unsafe agreement, without any optimality claim.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}rrrrrrr@{}}
+\hline
+Rate & $s$ & $m$ & $u$ & $h$ & Agreement & $L$\\\hline
+$1/4$ &128&32&35&16384&589823&85\,944\,656\,296\,020\,411\,540\\
+$1/8$ &128&16&18&16384&311295&25\,460\,924\,804\,916\,891\,029\\
+$1/16$&512&32&38&4096&159743&367\,671\,001\,583\,560\,755\\\hline
+\end{tabular}
+\end{center}
+
+
+\newpage
+\pagehead{5. Mersenne--31 and the folded domain}
+Now let $p=2^{31}-1$, $F=\mathbb F_{p^4}$ and $q=p^4$. The integer
+budget is $\lfloor q/2^{100}\rfloor=16\,777\,215$. Define
+\[
+ G=\{v\in F:v^{p+1}=1\},\qquad H=\mu_n,\qquad
+ \chi(v)=\frac{v+v^{-1}}2 .
+\]
+Since $n\mid p+1$ and $p+1\mid q-1$, the groups $H\le G$ have orders
+$n$ and $p+1$, respectively. Choose \emph{any} $g\in G$ satisfying
+$g^{2n}\ne1$, possible because $2n<p+1$. This is equivalent to
+$g^2\notin H$. Put $D=\chi(gH\cup g^{-1}H)=\chi(gH)$ as in
+[4, Definition 9.13]. The two cosets are exchanged by inversion. The
+equation $\chi(u)=\chi(v)$ implies $(u-v)(uv-1)=0$, so the restriction
+to $gH$ is injective. Thus $|D|=n$. Since $v^p=v^{-1}$ on $G$, its
+image lies in the prime field. If $D$ were a multiplicative coset,
+dividing by any one member would give a subgroup of $\mathbb F_p^*$
+of order $n$. But $2^{21}\nmid p-1$.
+
+\head{Equal fibers}
+Define $T_1(X)=X$ and $T_{2j}(X)=2T_j(X)^2-1$. For $h=2048$, $T_h$
+has degree $h$ and $T_h(\chi(v))=\chi(v^h)$. The power map on $gH$
+has exactly $s=n/h=1024$ images and $h$ preimages per image. Applying
+$\chi$ to those images identifies no pair. Indeed an inverse pair gives
+$g^{2h}\in H^h$, hence $g^{2n}=1$ after raising to $n/h$. The same
+argument rules out the self-inverse points $\pm1$. Consequently
+$E=T_h(D)$ has $s$ points, none equal to $\pm1$, and each has $h$
+preimages in $D$.
+
+\head{Two restricted evaluations}
+Write $e=(p-1)/2$. Each $y\in E$ has the form $\chi(v^2)$ with
+$v\in G$, by taking the half power $h/2$. Hence
+\[
+ 1-y=-\tfrac12(v-v^{-1})^2,\qquad
+ -1-y=-\tfrac12(v+v^{-1})^2 .
+\]
+Neither right-hand side is zero. Frobenius negates $v-v^{-1}$ and
+fixes $v+v^{-1}$. With $b=(-1/2)^e$ this implies
+\[
+ (1-y)^e=-b,\qquad (-1-y)^e=b .
+\]
+These identities hold uniformly on $E$. The two restrictions will save
+a factor of slightly more than four over two unrestricted labels.
+
+\newpage
+\pagehead{6. One source list, two contradictions}
+For each $u$-subset $U\subset E$ with $u=545$, form
+$V_U(Y)=\prod_{y\in U}(Y-y)$. Group by the coefficients of degrees
+544 down to 515 inclusive and the two values $V_U(1), V_U(-1)$.
+The coefficients are in $\mathbb F_p$. The powers of the last two
+values are fixed, namely $(-b)^u$ and $b^u$ upon raising to $e$.
+Each value thus has at most $e$ possibilities. By counting, one group
+contains at least
+\[
+   L=\left\lceil\binom{1024}{545}\big/(p^{30}e^2)\right\rceil
+      =51\,079\,032
+\]
+sets. Retain $L$ of them and let $C$ be one of their locators. Then
+\[
+    R_U(Y)=\frac{C(Y)-V_U(Y)}{(Y-1)(Y+1)}
+\]
+is a polynomial of degree at most $514-2=512$. The values at $\pm1$
+make the division exact. Distinct sets give distinct polynomials.
+After composition $P_U=R_U\circ T_h$ the degree is at most
+$512h=k$. The polynomials remain distinct since $T_h$ is nonconstant.
+They agree with the common word
+\[
+ W(x)=C(T_h(x))\big/(T_h(x)^2-1)
+\]
+on their $u$ selected fibers, a total of $A=uh=1\,116\,160$ points each.
+
+\lead{MCA.} Since $n+kL^2<q$, some $\alpha\in F\setminus D$ separates
+all $P_U(\alpha)$ by the root bound. Use the pair
+$f(x)=W(x)/(x-\alpha)$ and $g'(x)=-1/(x-\alpha)$. At slope
+$z_U=P_U(\alpha)$ the polynomial $(P_U(X)-z_U)/(X-\alpha)$ has degree
+below $k$ and gives all $A$ agreements. A fit $J$ to $g'$ on that set
+would give $A>k$ roots of $(X-\alpha)J(X)+1$, which has degree at most
+$k$ and equals 1 at $\alpha$. This proves the second row.
+
+\lead{Lists.} Some $\beta\in D$ occurs in at least
+$\lceil LA/n\rceil=27\,185\,618$ selected supports by averaging.
+For those $U$, divide $P_U(X)-W(\beta)$ by $X-\beta$. This gives
+distinct polynomials of degree below $k$ agreeing with
+$(W(x)-W(\beta))/(x-\beta)$ on at least $A-1=1\,116\,159$ positions.
+Set the received value at $\beta$ arbitrarily. Since $n\ge k$, different
+polynomials give different codewords. Repeating the row works at every
+positive interleaving depth. This proves Theorem 1.\proofend
+
+\newpage
+\pagehead{7. What the two restrictions change}
+The comparison in [1, p.~13] considers the quotient size $1024$ and
+$545$ chosen labels. Keeping the same degree budget, replace $j$ of
+the 32 prescribed coefficients with evaluations at $j$ distinct
+members of $\{1,-1\}$. In the preceding construction the monic
+difference now has degree at most $512+j$ before division. The
+denominator has degree $j$ and does not vanish on $E$.
+
+Using $e=(p-1)/2$, define
+\[
+ L_j=\left\lceil\frac{\binom{1024}{545}}{p^{32-j}e^j}\right\rceil,
+ \qquad L'_j=\left\lceil\frac{545 L_j}{1024}\right\rceil.
+\]
+Each $L_j$ serves as a source list size and a lower bound for MCA.
+Each $L'_j$ is a list bound after lowering the dimension by one.
+The entries in bold exceed the cap of $16\,777\,215$.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lrr@{}}
+\hline
+Evaluations & MCA at $1\,116\,160$ & List at $1\,116\,159$\\\hline
+None & 12,769,758 & 6,796,405\\
+One & \textbf{25,539,516} & 13,592,809\\
+Both & \textbf{51,079,032} & \textbf{27,185,618}\\\hline
+\end{tabular}
+\end{center}
+One restriction suffices for the MCA comparison. The second is what
+puts the list count over the cap in this calculation. This conclusion
+only compares the three counting arguments.
+
+\head{A direct check of the ordinary list}
+Reserve one label $d\in E$ and choose 544 of the other 1,023. Fix
+the coefficients of degrees 514 through 543 and the values at
+$1,-1$. Dividing the locator differences by $Y^2-1$ leaves degree
+at most 511. Take the same quotient word as in Section 6 for this
+smaller family. After composition with $T_{2048}$, multiply both the
+word and each fit by the monic locator of 2,047 points over $d$.
+This keeps the polynomials distinct. The degrees are at most
+$511\cdot2048+2047=k-1$, with $544\cdot2048+2047=1\,116\,159$
+agreements. The count agrees with the earlier one,
+\[
+       \left\lceil\frac{\binom{1023}{544}}{p^{30}e^2}\right\rceil
+         =27\,185\,618.
+\]
+The Lean proof uses Section 6. The alternative derivation and the table
+can also be checked with \texttt{compare.py}.
+
+\newpage
+\pagehead{8. How the old length implies the new case}
+The scalar witnesses in [2] already suffice to refute the KoalaBear
+inequality. We give the transfer argument explicitly, including why a
+joint fit cannot appear after increasing the message dimension.
+
+\lead{Lemma 3.} Over a field $F$, let $\phi$ have degree $h>0$ and
+let $B\ne0$ have degree $b$. Take $k>0$ and an integer $K$ such that
+\[
+           b+(k-1)h<K\le b+kh .
+\]
+Let $S,V$ be finite sets of field elements, with $S$ nonempty. Assume
+$|V|>b+(|S|-1)h$, and assume $\phi(x)\in S$ or $B(x)=0$ for every
+$x\in V$. Then $w$ has a fit of degree $<k$ on $S$ if and only if
+$x\mapsto B(x)w(\phi(x))$ has a fit of degree $<K$ on $V$.
+
+\lead{Proof.} Compose a fit on $S$ with $\phi$ and multiply by $B$.
+For the reverse implication let $R$ be the interpolant of $w$ on $S$
+of degree below $|S|$. If $R$ is zero or has degree below $k$, we
+are done. Otherwise
+\[
+ K\le b+kh\le \deg(B(R\circ\phi))\le b+(|S|-1)h<|V|.
+\]
+This polynomial agrees with the lifted word on $V$. Any fit of degree
+$<K$ must therefore coincide with it identically, impossible.\proofend
+
+\head{Application to the public orbit pencil}
+Use $\phi=X^8$ from $\mu_{2^{21}}$ to $\mu_{2^{18}}$, $k_0=2^{17}$
+and $K=8k_0$. In [2] each selected support $S$ has 139,775 points
+and omits the point of index $(0,0)$. Take $B$ with seven roots in
+the fiber of that omitted point. Use the same $B$ for all slopes.
+Take $V$ to be the complete preimage of $S$ together with these roots,
+so $|V|=8\cdot139\,775+7=1\,118\,207$. Apply the lemma to each of
+the two words and their linear combination. Linearity preserves the
+slope, and failure of a joint fit is preserved as well.
+
+Consequently the $2^{59}+1$ slopes retained in [2] alone exceed the
+proposed cap. Sections 2--3 obtain the larger count by taking the full
+pigeonhole guarantee. The argument uses the scalar construction inside
+the earlier protocol proof. The protocol itself asks a different question.
+
+\newpage
+\pagehead{9. Formal verification}
+\lead{Formal statements.} The archive includes the Lean 4.36.0 sources,
+a replay program and its log. Read \texttt{MCA.Bad} in
+\texttt{ReedSolomonMCA.lean} and \texttt{MCA.ListWithin} in
+\texttt{InterleavedLists.lean}. Their radius argument is an integer
+error count $r=n-a$. Both tests use the same coordinate set for all
+components. Words defined on $D$ may be extended arbitrarily to $F$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}ll@{}}
+\hline
+File & Statements in namespace \texttt{MCA}\\\hline
+\texttt{Koala.lean} & \texttt{Orbit.koala2}, \texttt{Orbit.koala\_explicit}\\
+\texttt{Mersenne.lean} & \texttt{Fold.m31\_counts}, \texttt{Fold.m31\_explicit}\\
+\texttt{OrbitCount.lean} & \texttt{Orbit.quotient\_list}\\
+\texttt{OrbitSep.lean} & \texttt{Orbit.separate}, \texttt{Orbit.marked\_list}\\
+\texttt{FieldFibers.lean} & \texttt{Orbit.field\_fibers}\\
+\texttt{FixedCore.lean} & \texttt{Orbit.fixed\_core\_lift}\\
+\texttt{FoldGeometry.lean} & \texttt{Fold.geometry}\\
+\texttt{FoldSign.lean} & \texttt{Fold.sign\_half}, \texttt{Fold.fixed\_coeff}\\
+\texttt{FoldCount.lean} & \texttt{Fold.folded\_list}\\
+\texttt{FoldLift.lean} & \texttt{Fold.fold\_lift}\\
+\texttt{FoldConvert.lean} & \texttt{Fold.both}\\
+\texttt{Pullback.lean} & \texttt{Pullback.iff\_fit}, \texttt{Pullback.marked}\\\hline
+\end{tabular}
+\end{center}
+
+\lead{Scope.} The Lean proofs establish the three numerical
+counterexamples directly, as well as the independent transfer lemma.
+The identification of the earlier witnesses in [2] is a reading of
+that source. No result here resolves the full threshold or the
+asymptotic questions of [1].
+\newpage
+\pagehead{10. Prior work and sources}
+The counting arguments combine polynomial residues [6], maps with
+uniform fibers [7], coefficient cancellation [5, Appendix C], and the
+product and fixed-root ideas in [3]. The separating pole and the
+projected domain are from [4]. The KoalaBear specialization uses [2].
+For Mersenne--31 the calculation in Section 7 isolates the effect of
+using both branch points. We make no priority claim for these methods.
+
+\head{References}
+{\small
+[1] P. Chojecki. \href{https://opencryptology.org/2026/1479}{Conjectures and Barriers for RS-MCA}.
+IACR ePrint 2026/1479, \S5, Conjecture 5.1, (5.3)--(5.4).
+
+[2] erdkocak and Proximity Prize contributors.
+\href{https://github.com/proximity-prize/proximity-prize/blob/224323f053d0d1dfa78d7b9625194fe0133f04bc/ProximityPrize/SubmissionUpper/OrbitPencil.lean}{OrbitPencil.lean}, commit \texttt{224323f}, August 2026.
+See also \href{https://github.com/proximity-prize/proximity-prize/pull/38}{the submission description} and the definitions of \texttt{coreA}, \texttt{Sel} and \texttt{T}.
+
+[3] Al Kindi. \href{https://opencryptology.org/2026/2245}{An improved near-capacity lower bound for Reed--Solomon lists on multiplicative subgroups}.
+IACR ePrint 2026/2245, \S4, p.~8.
+
+[4] P. Chojecki. \href{https://opencryptology.org/2026/1463}{Shortening Bounds for Reed--Solomon MCA}.
+IACR ePrint 2026/1463, \S\S8--9.
+
+[5] G. Arnon, D. Boneh and G. Fenzi.
+\href{https://eprint.iacr.org/2026/680}{Open Problems in List Decoding and Correlated Agreement}.
+IACR ePrint 2026/680. See the \href{https://proximityprize.org/}{Proximity Prize statement}.
+
+[6] Q. Cheng and D. Wan.
+\href{https://arxiv.org/pdf/math/0405082}{On the List and Bounded Distance Decodibility of the Reed--Solomon Codes},
+arXiv math/0405082, 2004, \S3.
+
+[7] Krachun, Kazanin and Haböck.
+\href{https://opencryptology.org/2026/782}{Failure of proximity gaps close to capacity}, IACR ePrint 2026/782, Appendix A.
+}
+\head{Reproducibility and disclosure}
+The review archive contains all local Lean sources, a fresh build log,
+source files for this paper and independent arithmetic checks.
+Use the accompanying README for tool versions and replay instructions.
+The mathematical arguments, formal code and manuscript were prepared
+with substantial AI assistance and await human verification and editing.
+The work remains private. Scientific review and award decisions are
+separate processes.
+
+{\small\emph{This draft carries no claim of publication or prize eligibility.}
+}
+\end{document}
