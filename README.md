@@ -1,37 +1,70 @@
-# Mathematics and algorithms
+# Mathematics & Algorithms
 
-Eight projects in coding theory, computation, discrete mathematics and numerical algorithms. Start with the [Reed–Solomon counterexamples](coding-theory/counterexamples/Counterexamples-review.pdf) for a formal result or the [binary32 checker](binary32/check.py) for an exhaustive experiment.
+**Lean-verified counterexamples shatter three conjectured Reed–Solomon bounds. 25 million Collatz game positions solved. 25.77 billion numerical outputs checked with zero mismatched blocks.**
 
-![Three arrangements of 11, 40 and 84 unit squares from the coordinate search. Colors show the orientation of each square.](square-packing/layouts.svg)
+[Read the proofs](coding-theory/counterexamples/Counterexamples-review.pdf) · [Inspect the numbers](checks/README.md) · [Run the checks](#reproduce-the-results)
 
-The [packing search](square-packing/) fits rotated unit squares between grid-aligned ones. Each panel shows an actual layout. The outer squares are drawn at the same display size, and **L** gives their side lengths in units of one small square.
+## A counterexample 14.58× the conjectured limit
 
-## Formal mathematics
+The proposed KoalaBear bound put the ceiling at **274,980,728,111,395,087** bad slopes. [The Lean proof](coding-theory/counterexamples/Koala.lean#L60) puts the floor at **4,009,245,024,241,067,461**, even with an extra **2,159 positions** required to agree.
 
-| Project | Result and scope | Evidence |
-| --- | --- | --- |
-| [Reed–Solomon counterexamples](coding-theory/counterexamples/) | Three explicit violations of proposed bounds at length 2,097,152. The fourth inequality, for KoalaBear lists, remains open in this work. | [19 Lean files](coding-theory/counterexamples/replay.log) · [Integer cross-checks](coding-theory/counterexamples/compare.py) |
-| [Agreement at rate 1/16](coding-theory/rate-16/Threshold.pdf) | At length 32,768, the construction gives 65,547 bad slopes at 21,848 errors against a budget of 65,545. Lean proves the cutoff of 21,847 for a restricted class. The general upper bound depends on the algebraic decomposition in the paper. | [Restricted theorem](coding-theory/rate-16/proof/Decision.lean) · [General hypothesis](coding-theory/rate-16/proof/Bridge.lean) · [15 Lean files](coding-theory/rate-16/proof/replay.log) |
-| [Pure S combinator](pure-s/Pure-S.pdf) | A proposed computation model with a fixed reduction schedule and external reader. The formal proofs cover specific reductions, ordering and observation properties. The reader's role matters to the interpretation of universality. | [23 Lean files](pure-s/verification/Lean/check.log) · [Scope and simulations](pure-s/verification/) |
+A [bad slope](coding-theory/counterexamples/ReedSolomonMCA.lean#L37) is a value of `z` for which a mixture `f + z·g` fits a low-degree polynomial on enough positions, even though the two original words cannot both fit low-degree polynomials on those same positions.
 
-## Algorithms and finite certificates
+The proofs use finite-field structure to count over **four quintillion** slopes without enumerating them. All three results below address [Conjecture 5.1 as stated in November 2026](coding-theory/counterexamples/README.md), at code length 2,097,152 and dimension 1,048,576.
 
-| Project | How to check it |
-| --- | --- |
-| [Hankel determinants](hankel/proof.txt) | The note proposes bounds for finding odd determinants in every row and column of a substitution sequence. [Two algorithms](hankel/) check 98,343 finite windows. The induction is in the note. |
-| [Alternating Collatz game](collatz-game/READ-ME.txt) | An [independent forward checker](collatz-game/audit.cpp) verified 86,424,490 nonterminal witnesses covering every positive odd start through 50,000,001. The all-starts question remains open. |
-| [Binary32 elementary functions](binary32/README.txt) | Two integer-only C implementations of sigmoid, tanh and exp. Each matched the [reference digests](binary32/upstream/) for all 2³² input patterns per function in a [host build](checks/binary32.log). |
-| [Exact polynomial products](polynomial-products/READ-ME.txt) | The [Metal implementation](polynomial-products/rns.metal) uses number-theoretic transforms and Chinese remaindering. The [large test](polynomial-products/fused-full.log) compares 8,388,608 coefficients against the CPU reference. |
-| [Square packing](square-packing/README.md) | A [geometric check](square-packing/check.py) covers 245,440 unit squares in 456 arrangements. It reproduces the measured side lengths and aggregate score. Optimality is open. |
+| Proposed bound | Conjectured cap | Proven lower bound | Ratio |
+|:--|--:|--:|--:|
+| [KoalaBear · bad slopes](coding-theory/counterexamples/Koala.lean#L122) | 274,980,728,111,395,087 | **4,009,245,024,241,067,461** | **14.58×** |
+| [Mersenne–31 · bad slopes](coding-theory/counterexamples/Mersenne.lean) | 16,777,215 | **51,079,032** | **3.04×** |
+| [Mersenne–31 · list size](coding-theory/counterexamples/Mersenne.lean) | 16,777,215 | **27,185,618** | **1.62×** |
 
-## Run the checks
+The two Mersenne–31 results use a projected evaluation domain. The fourth inequality, for KoalaBear list size, remains open here. The [nine-page paper](coding-theory/counterexamples/Counterexamples-review.pdf) explains the domain choices and prior constructions. The [Lean transcript](coding-theory/counterexamples/replay.log) records all 19 modules.
 
-From the repository root, use Python 3.11 with assertions enabled. The first command uses the standard library. The second also needs a C compiler on a little-endian machine.
+## Every possible 32-bit input. Twice.
+
+Two [integer-only C implementations](binary32/README.txt) compute sigmoid, tanh and exp on IEEE 754 binary32 bit patterns. The exhaustive host test ran **all 4,294,967,296 inputs** through every function in both implementations, including signed zeros, subnormals, infinities and NaNs.
+
+**2 implementations × 3 functions × 2³² inputs = 25,769,803,776 outputs.** All **24,576** SHA-256 blocks matched the reference digests. [Read the checker](binary32/check.py) or [inspect the complete run](checks/binary32.log).
+
+## Past one trillion and back to 1 in at most 148 moves
+
+In Althöfer’s alternating Collatz game, each player chooses the odd part of either 3n − 1 or 3n + 1. The first player to reach 1 wins.
+
+The [C++ solver](collatz-game/retrograde.cpp) and [extension search](collatz-game/extend.cpp) settle **every odd starting position through 50,000,001**. Some strategies pass through numbers as large as **1,072,045,451,341**. Even so, the longest certified strategy needs at most **148 moves**.
+
+A [separate verifier](collatz-game/audit.cpp) checked **86,424,490** nonterminal witnesses by recomputing legal moves and confirming that the ranks decrease. The result covers a finite range of the [two-player game](collatz-game/READ-ME.txt). The all-starts question remains open.
+
+## How tightly can 245,440 squares fit?
+
+![Three computed packings of 11, 40 and 84 unit squares. The outer boxes are scaled to the same display size.](square-packing/layouts.svg)
+
+The [geometry search](square-packing/README.md) improved **381** layouts over its first run. The final collection packs **245,440 unit squares** across **456 layouts**. In the middle example, a diamond of 16 tilted squares fits between four grid-aligned corners. The enclosing square has side length 6.82843, beating the obvious 7 × 7 grid.
+
+The [independent checker](square-packing/check.py) tests for overlaps and reconstructs every bounding box from the [coordinates](square-packing/submission.csv). The [scorecard](square-packing/verification.json) includes the stronger public baseline.
+
+## Four more projects at the limits of computation
+
+| Project | What makes it interesting |
+|:--|:--|
+| [Reed–Solomon at rate 1/16](coding-theory/rate-16/Threshold.pdf) | **One extra error flips the answer.** Lean proves a cutoff of **21,847** errors for a [restricted class](coding-theory/rate-16/proof/Decision.lean). At 21,848, [65,547 bad slopes](coding-theory/rate-16/proof/Example.log) exceed the budget of 65,545. The unrestricted upper bound still depends on an [algebraic hypothesis](coding-theory/rate-16/proof/Bridge.lean). |
+| [Computation with the S combinator](pure-s/Pure-S.pdf) | A single rewrite rule, a fixed schedule and an external reader. The [literal simulation](pure-s/verification/Examples/chronicle.log) checked 300 snapshots and reached **6,854,897 symbols** after 9,814 steps. [23 Lean modules](pure-s/verification/) verify selected reduction and observation properties. The interpretation of universality depends on what the reader may do. |
+| [Exact GPU polynomial multiplication](polynomial-products/READ-ME.txt) | With **1,747-bit coefficients**, the [Metal kernels](polynomial-products/rns.metal) split each product across 114 primes. [All 8,388,608 coefficients](polynomial-products/fused-full.log) from 128 random products matched the CPU reference. The GPU took **23.01 seconds** of command-buffer time, excluding setup and verification. |
+| [Hankel determinants](hankel/proof.txt) | How far can you go without finding an odd determinant? The note proposes uniform bounds for every row and column of Shallit’s array. [Gaussian elimination](hankel/proof_check.py) and [Berlekamp–Massey](hankel/crosscheck.py) independently check **98,343 finite windows**. The induction is in the paper. |
+
+## Reproduce the results
+
+**57 Lean modules** compiled in fresh build directories with warnings treated as errors. The [verification record](checks/README.md) links all three transcripts, the 147 printed axiom reports and the exact toolchain.
+
+Start with Python 3.11 and the standard library. The binary32 checks also require a C compiler and a little-endian host.
 
 ```sh
-python3 -B verify.py
-python3 -B binary32/check.py
+python3 -B verify.py                   # Finite math checks and square geometry
+python3 -B binary32/check.py           # Sample eight blocks per function
+python3 -B binary32/check.py --full    # All 25,769,803,776 outputs
 ```
 
-For longer runs, see the [verification record](checks/README.md). It covers the Lean toolchain, simulations, exhaustive binary32 check, C++ certificate audit and Metal test.
+For the full formal replay, use Lean 4.36.0 and a [built mathlib checkout](checks/README.md#lean).
 
+```sh
+python3 -B verify.py --lean /path/to/mathlib4
+```
