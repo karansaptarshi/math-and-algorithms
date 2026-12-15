@@ -1,31 +1,16 @@
-# Computational mathematics & machine-checked proofs
+# A Reed–Solomon counterexample at 14.58× the conjectured limit
 
-A single pair of corrupted messages can fool a mathematical error check in **more than four quintillion ways**. Even at a billion checks per second, testing that many combinations one by one would take **over 127 years**. The first project uses algebra to count them in groups and a computer to verify the proof. The count is **14.58 times** the conjectured limit.
+**One pair of corrupted messages can hide errors in more than four quintillion ways.** A conjecture in coding theory put the ceiling for this case at roughly 275 quadrillion. A [proof checked by Lean 4](coding-theory/counterexamples/Koala.lean#L60) shows that a single pair exceeds that ceiling even when the test requires agreement at **2,159 extra positions**.
 
-Across eight projects in mathematics and computer science, the challenge is the same. **How do you know the answer holds even in the worst case?** For a game, that means beating every possible reply. For a math function, it means getting the rounding right on the rarest input. Each project includes evidence you can inspect, from formal proofs checked by Lean to programs that independently verify a proposed solution.
+At a billion checks per second, testing that many combinations one by one would take **over 127 years**. The proof counts whole families of polynomials at once and shows how each member gives a different way to hide the errors.
 
-## Eight projects at a glance
+[Read the mathematical proof](coding-theory/counterexamples/Counterexamples-review.pdf) · [Inspect the formal disproof](coding-theory/counterexamples/Koala.lean#L144) · [Explore the other seven projects](#seven-more-projects)
 
-| Project | What the work establishes |
-|:--|:--|
-| [1. Error correction](#1-when-errors-cancel) | Three counterexamples to conjectured limits on Reed–Solomon codes. |
-| [2. Decoding thresholds](#2-when-one-more-error-changes-the-answer) | The exact point where one extra error breaks a guarantee for a specific family of inputs. |
-| [3. Floating-point arithmetic](#3-every-possible-32-bit-input) | **25.77 billion outputs** checked across every possible 32-bit input, with all reference digests matching. |
-| [4. GPU computing](#4-exact-arithmetic-on-a-laptop-gpu) | **8,388,608 exact matches** against a CPU reference for polynomial products with 1,747-bit coefficients. |
-| [5. Game theory](#5-solving-25-million-game-positions) | A certified winner for **25,000,001 starting positions**, even against perfect opposition. |
-| [6. Foundations of computation](#6-computation-with-a-single-rewrite-rule) | A model of computation using one rewrite rule and an external reader, with selected properties proved in Lean. |
-| [7. Infinite sequences](#7-finding-patterns-in-an-infinite-sequence) | Two algorithms checked **98,343 windows** of a sequence to test how long its digits stay predictable. |
-| [8. Geometric optimization](#8-fitting-245440-squares) | **456 verified layouts** and a tighter fit in 381 cases compared with the first search. |
-
-[Run the checks](#reproduction) · [Read the verification record](checks/README.md)
-
-## Reed-Solomon codes
-
-### 1. When errors cancel
+## 1. When errors cancel
 
 Reed–Solomon codes protect a message by turning it into a polynomial and recording its values at many points. Those extra values let a decoder recover the message even if some entries are corrupted.
 
-The first question here is **whether combining two damaged messages can hide errors in both**. To see how, imagine a tiny code where the values at positions 0, 1 and 2 must lie on a straight line.
+The surprise comes when you combine two damaged messages. Imagine a tiny code where the values at positions 0, 1 and 2 must lie on a straight line.
 
 | Values at each position | 0 | 1 | 2 | Fits a line? |
 |:--|--:|--:|--:|:--|
@@ -35,13 +20,13 @@ The first question here is **whether combining two damaged messages can hide err
 
 Extend each line from its first two points. At position 2, the first word is one too high and the second is one too low. Their errors cancel in the sum.
 
-Now multiply the second word by a weight before adding it to the first. **How many different weights can make the combination pass when the original pair fails on those same positions?**
+Now multiply the second word by a number before adding it to the first. The table uses a weight of 1. **How many different weights can make the combination pass when the original pair fails on those same positions?**
 
-Each such weight is called a *bad slope*. In the full problem, the weights come from a finite field, and a polynomial only needs to fit enough positions to meet a specified threshold. The first two projects ask how many bad slopes are possible and exactly when their number crosses a proposed limit.
+Each such weight is called a *bad slope*. In the full problem, the weights come from a finite field, and a polynomial only needs to fit enough positions to meet a specified threshold. The positions can change with the weight. The two messages stay fixed across all four quintillion choices.
 
-#### Three counterexamples at block length 2²¹
+### Three counterexamples at block length 2²¹
 
-At dimension $k=2^{20}$ and length $n=2^{21}$, three of the four inequalities in the [November 2026 formulation of Conjecture 5.1](coding-theory/counterexamples/README.md) fail. The largest gap occurs over the sextic extension of KoalaBear. The construction yields at least **4,009,245,024,241,067,461 distinct bad slopes** even when the decoder demands agreement on 2,159 additional positions.
+At dimension $k=2^{20}$ and length $n=2^{21}$, the proofs refute **three of the four inequalities** in the [November 2026 formulation of Chojecki’s Conjecture 5.1](coding-theory/counterexamples/README.md). Two inequalities limit the number of bad slopes. The third limits how many different messages can explain the same corrupted data. In all three cases the construction beats the proposed cap while matching more positions than required.
 
 | Field and quantity | Required agreement | Achieved agreement | Conjectured cap | Certified lower bound | Factor |
 |:--|--:|--:|--:|--:|--:|
@@ -115,6 +100,22 @@ These two results concern a projected domain and a $2^{-100}$ target.
 
 The KoalaBear list-size inequality and the exact thresholds for the three counterexamples remain open in this work.
 
+## Seven more projects
+
+The next result pinpoints how a single additional error can break a decoding guarantee. The remaining projects tackle a similar question in other settings. How do you catch a rounding error that affects just one input in four billion, or certify a winning strategy against every move an opponent could make?
+
+| Project | What the work establishes |
+|:--|:--|
+| [2. Decoding thresholds](#2-when-one-more-error-changes-the-answer) | The exact point where one extra error breaks a guarantee for a specific family of inputs. |
+| [3. Floating-point arithmetic](#3-every-possible-32-bit-input) | **25.77 billion outputs** checked across every possible 32-bit input, with all reference digests matching. |
+| [4. GPU computing](#4-exact-arithmetic-on-a-laptop-gpu) | **8,388,608 exact matches** against a CPU reference for polynomial products with 1,747-bit coefficients. |
+| [5. Game theory](#5-solving-25-million-game-positions) | A certified winner for **25,000,001 starting positions**, even against perfect opposition. |
+| [6. Foundations of computation](#6-computation-with-a-single-rewrite-rule) | A model of computation using one rewrite rule and an external reader, with selected properties proved in Lean. |
+| [7. Infinite sequences](#7-finding-patterns-in-an-infinite-sequence) | Two algorithms checked **98,343 windows** of a sequence to test how long its digits stay predictable. |
+| [8. Geometric optimization](#8-fitting-245440-squares) | **456 verified layouts** and a tighter fit in 381 cases compared with the first search. |
+
+[Run the checks](#reproduction) · [Read the verification record](checks/README.md)
+
 ### 2. When one more error changes the answer
 
 How much damage can a message sustain before too many combinations of corrupted data pass the test? For a particular family of messages with **32,768 positions**, the proof pins down the answer to a single error. The guarantee holds through **21,847 errors**. At **21,848**, a concrete example breaks it.
@@ -128,8 +129,6 @@ For $n=32768$, $k=2048$ and $q=65537^9$, the code rate is 1/16. The 128-bit targ
 | 21,848 | [65,547 distinct slopes](coding-theory/rate-16/proof/Example.log), two over budget | [Unconditional failure](coding-theory/rate-16/proof/Endpoint.lean) |
 
 The [paper](coding-theory/rate-16/Threshold.pdf) proposes a general upper bound using first derivatives and resultant multiplicities. [`Interval.from_algebra`](coding-theory/rate-16/proof/Bridge.lean#L42) derives the exact maximum of 65,544 at radius 21,847 assuming `Algebra D`. Formalizing that decomposition is the remaining step for the unrestricted result.
-
-## Numerical kernels
 
 ### 3. Every possible 32-bit input
 
@@ -154,8 +153,6 @@ The [Metal kernels](polynomial-products/rns.metal) multiply polynomials in $(\ma
 For a signed convolution coefficient $x$ and prime product $M$, the bound $\lvert x/M\rvert \lt 1/256$ leaves enough margin to [recover the Chinese remainder correction](polynomial-products/rns.metal#L62) with 16 fractional bits per term.
 
 The [Apple M1 Pro run](polynomial-products/fused-full.log) matched the [GMP reference](polynomial-products/exact.cpp) on **8,388,608 coefficients** across 128 random products. The GPU command buffers took **23.0138 seconds** in total, excluding host setup, copying and verification. [Two adversarial cases](polynomial-products/READ-ME.txt) exercised carry propagation and negative wraparound.
-
-## Discrete mathematics
 
 ### 5. Solving 25 million game positions
 
